@@ -9,8 +9,8 @@
 <title>AI 怎么用：赚钱生活各种事，先让 AI 干一遍</title>
 <style>
   :root{
-    --bg:#fff6e9; --accent:#2563eb; --accent-dark:#1e40af; --card:#fffdf8; --ink:#21312e; --muted:#5b6b66;
-    --teal:#2563eb; --teal-dark:#1e40af; --mint:#d7efe6; --mint2:#eef7f1;
+    --bg:#fff6e9; --accent:#38bdf8; --accent-dark:#0369a1; --card:#fffdf8; --ink:#21312e; --muted:#5b6b66;
+    --teal:#0284c7; --teal-dark:#075985; --mint:#d7efe6; --mint2:#eef7f1;
     --line:#d8cbb8; --mark:#ffe58a; --amber:#b7791f; --red:#b3402e;
     --radius:18px;
   }
@@ -40,7 +40,7 @@
   .core-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:680px;margin:22px auto 8px;text-align:left}
   @media(min-width:640px){.core-grid{grid-template-columns:1fr 1fr}}
   .core{display:block;text-decoration:none;border-radius:22px;padding:20px 22px;min-height:118px;
-    border:3px solid var(--accent-dark);background:linear-gradient(180deg,#3b82f6,var(--accent));color:#fff;box-shadow:0 4px 0 var(--accent-dark)}
+    border:3px solid var(--accent-dark);background:linear-gradient(180deg,#7dd3fc,var(--accent));color:#fff;box-shadow:0 4px 0 var(--accent-dark)}
   .core.second{background:var(--card);color:var(--ink);border-color:var(--teal-dark);box-shadow:0 4px 0 var(--teal-dark)}
   .core .num{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;
     background:#fff;color:var(--accent-dark);font-weight:900;margin-bottom:8px}
@@ -53,7 +53,7 @@
   .btn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:10px 22px;
     border-radius:999px;border:2px solid var(--teal);font-weight:700;font-size:16px;
     text-decoration:none;background:var(--card);color:var(--teal-dark)}
-  .btn.primary{background:linear-gradient(180deg,#3b82f6,var(--accent));border-color:var(--accent-dark);color:#fff}
+  .btn.primary{background:linear-gradient(180deg,#7dd3fc,var(--accent));border-color:var(--accent-dark);color:#fff}
   .btn:active{transform:translateY(1px)}
 
   /* ---------- sticky nav ---------- */
@@ -95,7 +95,7 @@
   .prompt .pt{font-weight:800;font-size:14.5px;color:var(--teal-dark);margin:0 0 4px}
   .prompt .px{margin:0;font-size:15px}
   .copy{display:block;width:100%;margin-top:12px;min-height:56px;padding:14px 18px;border-radius:14px;
-    border:2.5px solid var(--accent-dark);background:linear-gradient(180deg,#3b82f6,var(--accent));color:#fff;font-weight:900;font-size:18px;
+    border:2.5px solid var(--accent-dark);background:linear-gradient(180deg,#7dd3fc,var(--accent));color:#fff;font-weight:900;font-size:18px;
     box-shadow:0 3px 0 var(--accent-dark);cursor:pointer}
   .copy:active{transform:translateY(2px);box-shadow:none}
   .copy.done{background:#0b7a4b;color:#fff}
@@ -128,11 +128,11 @@
   .panel .cap{display:block;font-size:14px;font-weight:900;color:var(--teal-dark);padding:7px 2px 2px}
   .panel .listen{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;
     margin:6px 0 4px;padding:8px 6px;font-size:15px;line-height:1.25;font-weight:900;color:#fff;
-    background:linear-gradient(180deg,#3b82f6,#2563eb);border:2px solid #1e40af;border-radius:16px;
-    box-shadow:0 3px 0 #1e40af;animation:listenPulse 1.8s ease-in-out infinite}
+    background:linear-gradient(180deg,#7dd3fc,#38bdf8);border:2px solid #0369a1;border-radius:16px;
+    box-shadow:0 3px 0 #0369a1;animation:listenPulse 1.8s ease-in-out infinite}
   .panel:active .listen{transform:translateY(3px);box-shadow:0 1px 0 #8a3a00}
-  @keyframes listenPulse{0%,100%{box-shadow:0 3px 0 #1e40af,0 0 0 0 rgba(59,130,246,.5)}
-    50%{box-shadow:0 3px 0 #1e40af,0 0 0 8px rgba(59,130,246,0)}}
+  @keyframes listenPulse{0%,100%{box-shadow:0 3px 0 #0369a1,0 0 0 0 rgba(56,189,248,.5)}
+    50%{box-shadow:0 3px 0 #0369a1,0 0 0 8px rgba(56,189,248,0)}}
   @media(prefers-reduced-motion:reduce){.panel .listen{animation:none}}
   .listen-hint{display:block;background:#fff3cd;border:2.5px dashed #b8860b;color:#5c4300;border-radius:14px;
     padding:12px 14px;margin:0 0 12px;font-size:19px;font-weight:900;text-align:center}
