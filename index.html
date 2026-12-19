@@ -192,7 +192,9 @@
   details.scene .body{animation:fadeSlide .45s ease}
   @keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}details.scene .body{animation:none}}
-  .hero .mascot{width:180px;height:auto;display:block;margin:0 0 6px;border-radius:24px}
+  .hero .mascot{width:220px;height:auto;display:block;margin:0 auto 6px;border-radius:50%;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 72%);mask-image:radial-gradient(circle,#000 62%,transparent 72%);animation:catFloat 3.2s ease-in-out infinite}
+  @keyframes catFloat{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-10px) rotate(1.2deg)}}
+  @media(prefers-reduced-motion:reduce){.hero .mascot{animation:none}}
 </style>
 </head>
 <body>
