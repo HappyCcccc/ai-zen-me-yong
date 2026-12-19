@@ -24,6 +24,8 @@
   textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;min-height:180px;resize:vertical}
   textarea:focus{outline:3px solid var(--mint);border-color:var(--teal)}
   .hint{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+  .counter{color:var(--muted);font-size:14.5px;margin:8px 0 0;text-align:right;font-variant-numeric:tabular-nums}
+  .counter.full{color:var(--teal-dark);font-weight:800}
   .actions{display:grid;gap:12px;margin-top:22px}
   .btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:14px 22px;border-radius:999px;border:2px solid var(--teal);font:inherit;font-weight:900;font-size:19px;background:#fff;color:var(--teal-dark);cursor:pointer;text-align:center}
   .btn.primary{background:var(--teal);color:#fff}
@@ -48,8 +50,9 @@
   </div>
   <form id="fbForm">
     <label for="msg">想说什么，就写在这里</label>
-    <textarea id="msg" placeholder="大白话写就行。比如：我是农村修车的，想看怎么用 AI 接活。"></textarea>
-    <p class="hint">写得越具体，越容易帮上忙：想办什么事、卡在哪一步。</p>
+    <textarea id="msg" maxlength="300" placeholder="大白话写就行。比如：我是农村修车的，想看怎么用 AI 接活。"></textarea>
+    <p class="counter" id="counter" aria-live="polite">0/300字</p>
+    <p class="hint">最多300字。写得越具体，越容易帮上忙：想办什么事、卡在哪一步。</p>
     <div class="actions">
       <button class="btn primary" type="submit" id="sendBtn">发送留言</button>
       <button class="btn" type="button" id="copyBtn">复制留言，自己发给任何人</button>
@@ -60,10 +63,12 @@
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-var msg=document.getElementById("msg"),toast=document.getElementById("toast"),toastTimer=null,sendBtn=document.getElementById("sendBtn");
+var msg=document.getElementById("msg"),toast=document.getElementById("toast"),toastTimer=null,sendBtn=document.getElementById("sendBtn"),counter=document.getElementById("counter");
+function updateCounter(){var n=msg.value.length;counter.textContent=n+"/300字";counter.classList.toggle("full",n>=300)}
+msg.addEventListener("input",updateCounter);updateCounter();
 function showToast(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show")},3600)}
 function needMsg(){if(msg.value.trim())return false;showToast("先写一句想说什么，再发送");msg.focus();return true}
-document.querySelectorAll(".ideas button").forEach(function(b){b.addEventListener("click",function(){var s=b.getAttribute("data-start");if(msg.value.indexOf(s)===-1)msg.value=s+msg.value;msg.focus();msg.setSelectionRange(msg.value.length,msg.value.length)})});
+document.querySelectorAll(".ideas button").forEach(function(b){b.addEventListener("click",function(){var s=b.getAttribute("data-start");if(msg.value.indexOf(s)===-1)msg.value=(s+msg.value).slice(0,300);updateCounter();msg.focus();msg.setSelectionRange(msg.value.length,msg.value.length)})});
 document.getElementById("fbForm").addEventListener("submit",function(e){
   e.preventDefault();if(needMsg())return;
   sendBtn.disabled=true;sendBtn.textContent="正在发送…";
@@ -74,7 +79,7 @@ document.getElementById("fbForm").addEventListener("submit",function(e){
   }).then(function(r){return r.json()}).then(function(d){
     if(d && (d.success===true || d.success==="true")){
       document.getElementById("okBox").style.display="block";
-      msg.value="";sendBtn.textContent="发送留言";sendBtn.disabled=false;
+      msg.value="";updateCounter();sendBtn.textContent="发送留言";sendBtn.disabled=false;
       showToast("发送成功，谢谢你");
     }else{throw new Error("not ok")}
   }).catch(function(){
