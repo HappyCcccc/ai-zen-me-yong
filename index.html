@@ -9,15 +9,15 @@
 <title>AI 怎么用：赚钱生活各种事，先让 AI 干一遍</title>
 <style>
   :root{
-    --bg:#fdf6ec; --accent:#0f766e; --accent-dark:#0b4f4a; --card:#fffdf8; --ink:#21312e; --muted:#5b6b66;
-    --teal:#0f766e; --teal-dark:#0b4f4a; --mint:#d7efe6; --mint2:#eef7f1;
-    --line:#d8cbb8; --mark:#ffe58a; --amber:#b7791f; --red:#b3402e;
+    --bg:#b7d6f6; --accent:#d95f02; --accent-dark:#8a3a00; --card:#ffffff; --ink:#10283f; --muted:#33526e;
+    --teal:#0b5cad; --teal-dark:#073f7a; --mint:#cfe5fb; --mint2:#e7f2fe;
+    --line:#8fb6dd; --mark:#ffe58a; --amber:#b7791f; --red:#b3402e;
     --radius:18px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;background:#fdf6ec;background-attachment:fixed;color:var(--ink);
+    margin:0;background:linear-gradient(180deg,#8fc0ef 0,#b7d6f6 340px,#d6e9fb 100%);background-attachment:fixed;color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
     font-size:16px;line-height:1.65;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
@@ -40,7 +40,7 @@
   .core-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:680px;margin:22px auto 8px;text-align:left}
   @media(min-width:640px){.core-grid{grid-template-columns:1fr 1fr}}
   .core{display:block;text-decoration:none;border-radius:22px;padding:20px 22px;min-height:118px;
-    border:3px solid var(--accent-dark);background:var(--accent);color:#fff;box-shadow:0 4px 0 var(--accent-dark)}
+    border:3px solid var(--accent-dark);background:linear-gradient(180deg,#f07d18,var(--accent));color:#fff;box-shadow:0 4px 0 var(--accent-dark)}
   .core.second{background:var(--card);color:var(--ink);border-color:var(--teal-dark);box-shadow:0 4px 0 var(--teal-dark)}
   .core .num{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;
     background:#fff;color:var(--accent-dark);font-weight:900;margin-bottom:8px}
@@ -53,11 +53,11 @@
   .btn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:10px 22px;
     border-radius:999px;border:2px solid var(--teal);font-weight:700;font-size:16px;
     text-decoration:none;background:var(--card);color:var(--teal-dark)}
-  .btn.primary{background:var(--accent);border-color:var(--accent-dark);color:#fff}
+  .btn.primary{background:linear-gradient(180deg,#f07d18,var(--accent));border-color:var(--accent-dark);color:#fff}
   .btn:active{transform:translateY(1px)}
 
   /* ---------- sticky nav ---------- */
-  nav.tabs{position:sticky;top:0;z-index:20;background:rgba(253,246,236,.96);
+  nav.tabs{position:sticky;top:0;z-index:20;background:rgba(183,214,246,.96);
     border-bottom:1px solid var(--line);margin:22px -16px 0;padding:8px 16px}
   nav.tabs .inner{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:880px;margin:0 auto}
   nav.tabs .inner::-webkit-scrollbar{display:none}
@@ -90,15 +90,15 @@
   .scene .body p.lead{margin:12px 0 4px;font-size:15px}
 
   /* ---------- prompt boxes ---------- */
-  .prompt{background:var(--mint2);border:1px solid #cfe3d8;border-radius:14px;
+  .prompt{background:var(--mint2);border:1px solid #b9d6f2;border-radius:14px;
     padding:12px 14px;margin:10px 0}
   .prompt .pt{font-weight:800;font-size:14.5px;color:var(--teal-dark);margin:0 0 4px}
   .prompt .px{margin:0;font-size:15px}
   .copy{display:block;width:100%;margin-top:12px;min-height:56px;padding:14px 18px;border-radius:14px;
-    border:2.5px solid var(--accent-dark);background:var(--accent);color:#fff;font-weight:900;font-size:18px;
+    border:2.5px solid var(--accent-dark);background:linear-gradient(180deg,#f07d18,var(--accent));color:#fff;font-weight:900;font-size:18px;
     box-shadow:0 3px 0 var(--accent-dark);cursor:pointer}
   .copy:active{transform:translateY(2px);box-shadow:none}
-  .copy.done{background:#0b7a4b;color:#fff}
+  .copy.done{background:var(--teal);color:#fff}
   .more-link{display:inline-flex;align-items:center;min-height:40px;font-weight:700;text-decoration:none}
   .more-link:hover{text-decoration:underline}
 
@@ -126,19 +126,19 @@
   .panel{border:0;padding:0;background:none;cursor:pointer;text-align:center;border-radius:14px}
   .panel img{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line)}
   .panel .cap{display:block;font-size:14px;font-weight:900;color:var(--teal-dark);padding:7px 2px 2px}
-  .panel .listen{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;
-    margin:6px 0 4px;padding:8px 6px;font-size:15px;line-height:1.25;font-weight:900;color:#fff;
-    background:var(--accent);border:0;border-radius:16px;
-    box-shadow:0 2px 8px rgba(33,49,46,.18);animation:listenPulse 1.8s ease-in-out infinite}
+  .panel .listen{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:60px;
+    margin:8px 0 6px;padding:14px 8px;font-size:20px;line-height:1.25;font-weight:900;color:#fff;
+    background:linear-gradient(180deg,#f07d18,var(--accent));border:3px solid var(--accent-dark);border-radius:16px;
+    box-shadow:0 4px 0 var(--accent-dark),0 8px 18px rgba(138,58,0,.35);animation:listenPulse 1.8s ease-in-out infinite}
   .panel:active .listen{transform:translateY(3px);box-shadow:0 1px 0 #8a3a00}
-  @keyframes listenPulse{0%,100%{box-shadow:0 2px 8px rgba(33,49,46,.18),0 0 0 0 rgba(15,118,110,.35)}
-    50%{box-shadow:0 2px 8px rgba(33,49,46,.18),0 0 0 8px rgba(15,118,110,0)}}
+  @keyframes listenPulse{0%,100%{box-shadow:0 4px 0 var(--accent-dark),0 0 0 0 rgba(240,125,24,.6)}
+    50%{box-shadow:0 4px 0 var(--accent-dark),0 0 0 10px rgba(240,125,24,0)}}
   @media(prefers-reduced-motion:reduce){.panel .listen{animation:none}}
-  .listen-hint{display:block;background:#fff3cd;border:2.5px dashed #b8860b;color:#5c4300;border-radius:14px;
+  .listen-hint{display:block;background:var(--mint2);border:2.5px dashed var(--teal);color:var(--ink);border-radius:14px;
     padding:12px 14px;margin:0 0 12px;font-size:19px;font-weight:900;text-align:center}
   .panel:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
   .panel .imgwrap{position:relative;display:block}
-  .panel .ask-overlay{position:absolute;left:4px;right:4px;bottom:4px;background:rgba(255,253,248,.85);color:#21312e;border:1px solid var(--teal);border-radius:7px;padding:2px 4px;font-size:11px;line-height:1.25;font-weight:700}
+  .panel .ask-overlay{position:absolute;left:4px;right:4px;bottom:4px;background:rgba(255,255,255,.97);color:var(--ink);border:2px solid var(--teal);border-radius:7px;padding:2px 4px;font-size:11px;line-height:1.25;font-weight:700}
 
   /* ---------- verify ---------- */
   .verify-grid{display:grid;grid-template-columns:1fr;gap:12px}
@@ -161,7 +161,7 @@
   .lib .steps i{color:var(--teal);font-style:normal}
   .cat-cloud{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
   .cat-cloud a{text-decoration:none;color:var(--ink);background:var(--mint2);
-    border:1px solid #cfe3d8;border-radius:999px;padding:8px 15px;font-size:14.5px;font-weight:600;
+    border:1px solid #b9d6f2;border-radius:999px;padding:8px 15px;font-size:14.5px;font-weight:600;
     display:inline-flex;align-items:center;min-height:40px}
   .cat-cloud a:hover{border-color:var(--teal)}
 
@@ -184,11 +184,11 @@
   .core-grid{margin-left:0}
   section{padding-top:44px}
   section>h2{font-size:clamp(24px,6vw,32px);border-bottom:1px solid var(--line);padding-bottom:10px}
-  .case,.vcard,details.scene{box-shadow:0 2px 14px rgba(33,49,46,.06)}
+  .case,.vcard,details.scene{box-shadow:0 2px 14px rgba(16,40,63,.08)}
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
   a,button,.chip,details.scene summary{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease}
-  .case:hover,.vcard:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(33,49,46,.10)}
+  .case:hover,.vcard:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(16,40,63,.12)}
   details.scene .body{animation:fadeSlide .45s ease}
   @keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}details.scene .body{animation:none}}
@@ -200,11 +200,11 @@
   <!-- ================= HERO ================= -->
   <header class="hero">
     <svg class="paw" viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="38" r="15" fill="#f3d9ae"/>
-      <circle cx="14" cy="26" r="7" fill="#f3d9ae"/><circle cx="26" cy="17" r="7" fill="#f3d9ae"/>
-      <circle cx="39" cy="17" r="7" fill="#f3d9ae"/><circle cx="50" cy="26" r="7" fill="#f3d9ae"/>
-      <circle cx="27" cy="36" r="2.4" fill="#1e2b26"/><circle cx="37" cy="36" r="2.4" fill="#1e2b26"/>
-      <path d="M28 43q4 3.5 8 0" stroke="#1e2b26" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="32" cy="38" r="15" fill="#ffffff"/>
+      <circle cx="14" cy="26" r="7" fill="#ffffff"/><circle cx="26" cy="17" r="7" fill="#ffffff"/>
+      <circle cx="39" cy="17" r="7" fill="#ffffff"/><circle cx="50" cy="26" r="7" fill="#ffffff"/>
+      <circle cx="27" cy="36" r="2.4" fill="#10283f"/><circle cx="37" cy="36" r="2.4" fill="#10283f"/>
+      <path d="M28 43q4 3.5 8 0" stroke="#10283f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
     </svg>
     <h1>想让 AI 帮你<span class="hl">做什么</span>？</h1>
     <p class="breadth"><b>赚钱、做生意、上班、学习、管钱、带娃、看病、旅行、家里办事</b>——
