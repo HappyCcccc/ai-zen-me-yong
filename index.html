@@ -352,12 +352,12 @@ var CASES = [
  {cat:'管钱 · 家庭', t:'55岁不识字，她用说话学会了AI', comic:true,
   intro:'她做了一辈子饭、家务，带大了孩子又带孙子。认字不多，不会说普通话。先把日子过顺，再慢慢拍视频——点图片，能听声音讲。',
   panels:[
-   ['images/rural-1-v2.webp?v=20261219b','菜谱问问AI','菜谱问问AI。冰箱里剩什么，说给AI听，它出声报菜谱，一步一步来。'],
-   ['images/rural-2-v2.webp?v=20261219b','记事问问AI','记事问问AI。吃药、赶集、交电费，说一句它记下，到时候出声提醒。'],
-   ['images/rural-3-v2.webp?v=20261219b','带娃问问AI','带娃问问AI。孩子作业不会、挑食，先问AI怎么办，严重了去医院。'],
-   ['images/rural-4-v2.webp?v=20261219b','拍视频问问AI','拍视频问问AI。家人帮她架好手机，她做饭的样子拍下来，就是素材。'],
-   ['images/rural-5-v2.webp?v=20261219b','有人看她做饭','有人看她做饭。评论AI读给她听，她说话回复，AI帮她发出去。'],
-   ['images/rural-6-v2.webp?v=20261219b','教姐妹问问AI','教姐妹问问AI。老姐妹来串门，她教人家对着手机说话。']
+   ['images/rural-1-v2.webp?v=20261219b','菜谱问问AI','菜谱问问AI。不会做的新菜，问问AI，它一步一步说给你听。','audio/rural-1.mp3'],
+   ['images/rural-2-v2.webp?v=20261219b','记事问问AI','记事问问AI。吃药、赶集，怕忘就告诉AI，它到时候提醒你。','audio/rural-2.mp3'],
+   ['images/rural-3-v2.webp?v=20261219b','带娃问问AI','带娃问问AI。孩子挑食、生病，先问问AI怎么办。','audio/rural-3.mp3'],
+   ['images/rural-4-v2.webp?v=20261219b','拍视频问问AI','拍视频问问AI。把做饭拍下来，AI帮你配字幕、想标题。','audio/rural-4.mp3'],
+   ['images/rural-5-v2.webp?v=20261219b','有人看她做饭','有人看她做饭。很多人看她过日子，还给她留言。','audio/rural-5.mp3'],
+   ['images/rural-6-v2.webp?v=20261219b','教姐妹问问AI','教姐妹问问AI。她学会了，还教老姐妹一起用。','audio/rural-6.mp3']
   ],
   outro:'不识字不是障碍，因为从头到尾不需要识字：她负责生活，AI负责文字。她学AI的过程，就是她最好的作品。'},
  {cat:'赚钱 · 生意', t:'农村修车司机，把手艺做成了副业账号', who:'在中国农村修车、开车，也干过农活的他',
@@ -479,7 +479,7 @@ document.getElementById('caseGrid').innerHTML = CASES.map(function(c){
     return '<article class="case comic-case" data-cat="'+esc(c.cat)+'"><span class="tag">'+esc(c.cat)+' · 示例案例 · 图片版</span>'+
       '<h3>'+esc(c.t)+'</h3><p class="comic-intro">'+esc(c.intro)+'</p>'+
       '<div class="comic-grid">'+c.panels.map(function(p){
-        return '<button type="button" class="panel" data-speak="'+esc(p[2])+'" aria-label="'+esc(p[1])+'，点一下听声音">'+
+        return '<button type="button" class="panel" data-speak="'+esc(p[2])+'" data-audio="'+esc(p[3]||'')+'" aria-label="'+esc(p[1])+'，点一下听声音">'+
           '<img src="'+esc(p[0])+'" alt="'+esc(p[1])+'" loading="lazy" width="900" height="673">'+
           '<span class="cap">'+esc(p[1])+'</span><span class="listen">🔊 听一听</span></button>';
       }).join('')+'</div>'+
@@ -516,11 +516,10 @@ function showToast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){toast.classList.remove('show');}, 2600);
 }
-/* comic panels: tap to listen */
-if('speechSynthesis' in window){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function(){ speechSynthesis.getVoices(); }; }
-document.addEventListener('click', function(e){
-  var panel = e.target.closest('[data-speak]'); if(!panel) return;
-  var text = panel.getAttribute('data-speak');
+/* comic panels: tap to listen (pre-generated audio, speechSynthesis fallback) */
+var panelAudio = null, panelBtn = null;
+function resetListenBtn(){ if(panelBtn){ var l=panelBtn.querySelector('.listen'); if(l) l.textContent='🔊 听一听'; } }
+function speakFallback(text){
   if(!('speechSynthesis' in window)){ showToast('这个浏览器不能出声，看看图片和大字'); return; }
   speechSynthesis.cancel();
   var u = new SpeechSynthesisUtterance(text);
@@ -530,7 +529,27 @@ document.addEventListener('click', function(e){
   if(zh) u.voice = zh;
   speechSynthesis.resume();
   speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(e){
+  var panel = e.target.closest('[data-speak]'); if(!panel) return;
+  var text = panel.getAttribute('data-speak');
+  var src = panel.getAttribute('data-audio');
+  if(panelAudio && panelBtn === panel && !panelAudio.paused){
+    panelAudio.pause(); resetListenBtn(); return;
+  }
+  if(panelAudio){ panelAudio.pause(); panelAudio.currentTime = 0; }
+  resetListenBtn();
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  if(!src){ speakFallback(text); showToast('正在读：' + text.split('。')[0]); return; }
+  panelAudio = new Audio(src);
+  panelBtn = panel;
+  var lbl = panel.querySelector('.listen');
+  panelAudio.addEventListener('ended', resetListenBtn);
+  panelAudio.addEventListener('error', function(){ resetListenBtn(); speakFallback(text); });
+  var pr = panelAudio.play();
+  if(lbl) lbl.textContent = '⏸ 暂停';
   showToast('正在读：' + text.split('。')[0]);
+  if(pr && pr.catch) pr.catch(function(){ resetListenBtn(); speakFallback(text); });
 });
 document.addEventListener('click', function(e){
   var btn = e.target.closest('[data-copy]'); if(!btn) return;
