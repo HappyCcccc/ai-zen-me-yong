@@ -195,6 +195,11 @@
   .hero .mascot{width:220px;height:auto;display:block;margin:0 auto 6px;border-radius:50%;box-shadow:0 8px 24px rgba(2,132,199,.25);animation:catFloat 1.6s ease-in-out infinite}
   @keyframes catFloat{0%,100%{transform:translateY(0) rotate(-3deg)}25%{transform:translateY(-8px) rotate(3deg)}50%{transform:translateY(0) rotate(-3deg)}75%{transform:translateY(-8px) rotate(3deg)}}
   @media(prefers-reduced-motion:reduce){.hero .mascot{animation:none}}
+
+  .core,.core.second{background:#e0f2fe;color:#0c2d48;border:2px solid #7dd3fc;box-shadow:0 4px 0 #7dd3fc}
+  .core .num,.core.second .num{background:#fff;color:#0284c7}
+  .core.clicked{background:#075985!important;color:#fff!important;border-color:#075985;box-shadow:0 2px 0 #075985;transform:translateY(2px)}
+  .core.clicked .num{background:#fff;color:#075985}
 </style>
 </head>
 <body>
@@ -546,6 +551,15 @@ document.addEventListener('click', function(e){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:0,rootMargin:'0px 0px -5% 0px'});
   els.forEach(function(el){io.observe(el)});setTimeout(function(){els.forEach(function(el){el.classList.add('in')})},1500);
 })();
+</script>
+
+<script>
+document.querySelectorAll('.core').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault(); a.classList.add('clicked');
+    setTimeout(function(){location.href=a.getAttribute('href')},380);
+  });
+});
 </script>
 </body>
 </html>
