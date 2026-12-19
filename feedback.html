@@ -72,7 +72,7 @@ document.querySelectorAll(".ideas button").forEach(function(b){b.addEventListene
 document.getElementById("fbForm").addEventListener("submit",function(e){
   e.preventDefault();if(needMsg())return;
   sendBtn.disabled=true;sendBtn.textContent="正在发送…";
-  fetch("https://formsubmit.co/ajax/cuicui@muse.ai",{
+  fetch("https://formsubmit.co/ajax/e59da3aaf3a9c5d8b1512474c2419a85",{
     method:"POST",
     headers:{"Content-Type":"application/json","Accept":"application/json"},
     body:JSON.stringify({_subject:"《AI 怎么用》新留言",留言:msg.value.trim(),来源:"AI 怎么用留言页"})
