@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="赚钱、做生意、工作、学习、做饭、带娃、看病、旅行、家里办事——先让 AI 干一遍，你做决定、验结果。50 大类、549 种身份、5603 条现成提示词，黄色部分换成你的情况就能用。">
+<link rel="icon" href="data:,">
+<title>AI 怎么用：赚钱生活各种事，先让 AI 干一遍</title>
+<style>
+  :root{
+    --bg:#f0f9ff; --accent:#0284c7; --accent-dark:#075985; --card:#ffffff; --ink:#0c2d48; --muted:#40607a;
+    --teal:#0284c7; --teal-dark:#075985; --mint:#e0f2fe; --mint2:#f0f9ff;
+    --line:#8fb6dd; --mark:#ffe58a; --amber:#b7791f; --red:#b3402e;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:linear-gradient(180deg,#8fc0ef 0,#b7d6f6 340px,#d6e9fb 100%);background-attachment:fixed;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    font-size:16px;line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px 56px}
+  a{color:var(--teal)}
+  mark{background:var(--mark);color:inherit;padding:0 3px;border-radius:4px}
+  button{font:inherit;cursor:pointer}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:34px 4px 8px}
+  .hero .paw{width:64px;height:64px;margin:0 auto 10px;display:block}
+  .hero h1{font-size:clamp(28px,7vw,42px);line-height:1.25;margin:0 0 10px;letter-spacing:.01em}
+  .hero h1 .hl{color:var(--teal)}
+  .hero .breadth{font-size:clamp(16px,4.4vw,19px);margin:0 auto 6px;max-width:640px}
+  .hero .breadth b{color:var(--teal-dark)}
+  .hero .rule{display:inline-block;background:var(--mint);color:var(--teal-dark);
+    font-weight:700;border-radius:999px;padding:6px 16px;margin:12px 0 4px;font-size:15px}
+  .hero .stats{color:var(--muted);font-size:14px;margin:10px 0 0}
+  .core-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:680px;margin:22px auto 8px;text-align:left}
+  @media(min-width:640px){.core-grid{grid-template-columns:1fr 1fr}}
+  .core{display:block;text-decoration:none;border-radius:22px;padding:20px 22px;min-height:118px;
+    border:3px solid var(--accent-dark);background:linear-gradient(180deg,#2f8fd6,var(--accent));color:#fff;box-shadow:0 4px 0 var(--accent-dark)}
+  .core.second{background:var(--card);color:var(--ink);border-color:var(--teal-dark);box-shadow:0 4px 0 var(--teal-dark)}
+  .core .num{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;
+    background:#fff;color:var(--accent-dark);font-weight:900;margin-bottom:8px}
+  .core.second .num{background:var(--mint)}
+  .core .ct{display:block;font-size:24px;font-weight:900;line-height:1.3}
+  .core .cd{display:block;margin-top:5px;font-size:15.5px;line-height:1.5;opacity:.92}
+  .core:active{transform:translateY(1px)}
+  .hero .more{font-size:14.5px;color:var(--muted);margin:12px 0 0}
+  .hero .more a{font-weight:800;text-decoration:none}
+  .btn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:10px 22px;
+    border-radius:999px;border:2px solid var(--teal);font-weight:700;font-size:16px;
+    text-decoration:none;background:var(--card);color:var(--teal-dark)}
+  .btn.primary{background:linear-gradient(180deg,#2f8fd6,var(--accent));border-color:var(--accent-dark);color:#fff}
+  .btn:active{transform:translateY(1px)}
+
+  /* ---------- sticky nav ---------- */
+  nav.tabs{position:sticky;top:0;z-index:20;background:rgba(183,214,246,.96);
+    border-bottom:1px solid var(--line);margin:22px -16px 0;padding:8px 16px}
+  nav.tabs .inner{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:880px;margin:0 auto}
+  nav.tabs .inner::-webkit-scrollbar{display:none}
+  nav.tabs a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;
+    padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);
+    display:inline-flex;align-items:center;min-height:40px}
+  nav.tabs a:hover{border-color:var(--teal);color:var(--teal-dark)}
+
+  section{padding-top:34px;scroll-margin-top:64px}
+  section>h2{font-size:clamp(22px,5.6vw,28px);margin:0 0 6px}
+  section>.sub{color:var(--muted);margin:0 0 18px;max-width:680px}
+  .note{font-size:13.5px;color:var(--muted)}
+
+  /* ---------- scenes ---------- */
+  .scene-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.scene-grid{grid-template-columns:1fr 1fr}}
+  details.scene{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  details.scene[open]{border-color:var(--teal)}
+  details.scene summary{list-style:none;cursor:pointer;padding:16px 18px;min-height:48px;
+    display:flex;align-items:center;gap:12px}
+  details.scene summary::-webkit-details-marker{display:none}
+  .scene .ic{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--mint);
+    display:flex;align-items:center;justify-content:center}
+  .scene .ic svg{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .scene summary .t{font-weight:800;font-size:17px;line-height:1.35}
+  .scene summary .d{color:var(--muted);font-size:13.5px;line-height:1.45}
+  .scene summary .chev{margin-left:auto;color:var(--teal);font-weight:800;transition:transform .15s}
+  details.scene[open] summary .chev{transform:rotate(90deg)}
+  .scene .body{padding:0 18px 18px;border-top:1px dashed var(--line)}
+  .scene .body p.lead{margin:12px 0 4px;font-size:15px}
+
+  /* ---------- prompt boxes ---------- */
+  .prompt{background:var(--mint2);border:1px solid #b9d6f2;border-radius:14px;
+    padding:12px 14px;margin:10px 0}
+  .prompt .pt{font-weight:800;font-size:14.5px;color:var(--teal-dark);margin:0 0 4px}
+  .prompt .px{margin:0;font-size:15px}
+  .copy{display:block;width:100%;margin-top:12px;min-height:56px;padding:14px 18px;border-radius:14px;
+    border:2.5px solid var(--accent-dark);background:linear-gradient(180deg,#2f8fd6,var(--accent));color:#fff;font-weight:900;font-size:18px;
+    box-shadow:0 3px 0 var(--accent-dark);cursor:pointer}
+  .copy:active{transform:translateY(2px);box-shadow:none}
+  .copy.done{background:var(--teal);color:#fff}
+  .more-link{display:inline-flex;align-items:center;min-height:40px;font-weight:700;text-decoration:none}
+  .more-link:hover{text-decoration:underline}
+
+  /* ---------- cases ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .chip{min-height:40px;padding:7px 16px;border-radius:999px;border:1.5px solid var(--line);
+    background:var(--card);font-weight:700;font-size:14.5px;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .case-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.case-grid{grid-template-columns:1fr 1fr}}
+  .case{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .case[hidden]{display:none}
+  .case .tag{display:inline-block;background:var(--mint);color:var(--teal-dark);font-weight:800;
+    font-size:12.5px;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+  .case h3{margin:0 0 8px;font-size:17px;line-height:1.4}
+  .case dl{margin:0;font-size:14.5px}
+  .case dt{font-weight:800;color:var(--teal-dark);margin-top:8px}
+  .case dd{margin:2px 0 0}
+  .case .ask{background:var(--mint2);border-radius:10px;padding:8px 12px;font-size:14.5px}
+  .case .saved{color:var(--amber);font-weight:800}
+  .case.comic-case{grid-column:1/-1}
+  .comic-intro{font-size:16px;margin:0 0 12px}
+  .comic-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(min-width:640px){.comic-grid{grid-template-columns:1fr 1fr 1fr}}
+  .panel{border:0;padding:0;background:none;cursor:pointer;text-align:center;border-radius:14px}
+  .panel img{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line)}
+  .panel .cap{display:block;font-size:14px;font-weight:900;color:var(--teal-dark);padding:7px 2px 2px}
+  .panel .listen{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:60px;
+    margin:8px 0 6px;padding:14px 8px;font-size:20px;line-height:1.25;font-weight:900;color:#fff;
+    background:linear-gradient(180deg,#2f8fd6,var(--accent));border:3px solid var(--accent-dark);border-radius:16px;
+    box-shadow:0 4px 0 var(--accent-dark),0 8px 18px rgba(7,63,122,.35);animation:listenPulse 1.8s ease-in-out infinite}
+  .panel:active .listen{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-dark)}
+  @keyframes listenPulse{0%,100%{box-shadow:0 4px 0 var(--accent-dark),0 0 0 0 rgba(47,143,214,.55)}
+    50%{box-shadow:0 4px 0 var(--accent-dark),0 0 0 10px rgba(47,143,214,0)}}
+  @media(prefers-reduced-motion:reduce){.panel .listen{animation:none}}
+  .listen-hint{display:block;background:var(--mint2);border:2.5px dashed var(--teal);color:var(--ink);border-radius:14px;
+    padding:12px 14px;margin:0 0 12px;font-size:19px;font-weight:900;text-align:center}
+  .panel:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .panel .imgwrap{position:relative;display:block}
+  .panel .ask-overlay{position:absolute;left:4px;right:4px;bottom:4px;background:rgba(255,255,255,.97);color:var(--ink);border:2px solid var(--teal);border-radius:7px;padding:2px 4px;font-size:11px;line-height:1.25;font-weight:700}
+
+  /* ---------- verify ---------- */
+  .verify-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.verify-grid{grid-template-columns:1fr 1fr}}
+  .vcard{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .vcard h3{margin:0 0 6px;font-size:16.5px}
+  .vcard h3 .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--teal);
+    color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:8px;vertical-align:-6px}
+  .vcard p{margin:0;font-size:14.5px}
+  .redline{background:#fdf0ec;border:1.5px solid #efc4b8;border-radius:var(--radius);
+    padding:16px 18px;margin-top:14px}
+  .redline h3{margin:0 0 8px;color:var(--red);font-size:17px}
+  .redline ul{margin:0;padding-left:20px;font-size:15px}
+  .redline li{margin:4px 0}
+
+  /* ---------- library ---------- */
+  .lib{background:var(--card);border:1.5px solid var(--teal);border-radius:var(--radius);padding:20px}
+  .lib .steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800;margin:6px 0 12px}
+  .lib .steps span{background:var(--mint);color:var(--teal-dark);border-radius:999px;padding:5px 14px;font-size:14.5px}
+  .lib .steps i{color:var(--teal);font-style:normal}
+  .cat-cloud{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .cat-cloud a{text-decoration:none;color:var(--ink);background:var(--mint2);
+    border:1px solid #b9d6f2;border-radius:999px;padding:8px 15px;font-size:14.5px;font-weight:600;
+    display:inline-flex;align-items:center;min-height:40px}
+  .cat-cloud a:hover{border-color:var(--teal)}
+
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;
+    color:var(--muted);font-size:14px;text-align:center}
+  #toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;
+    border-radius:999px;padding:11px 20px;opacity:0;transition:all .25s;z-index:50;max-width:92vw;text-align:center}
+  #toast.show{transform:translate(-50%,0);opacity:1}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+
+  /* magazine layout + smooth transitions */
+  .wrap{max-width:920px}
+  .hero{text-align:left;padding:48px 4px 20px;border-bottom:3px double var(--line)}
+  .hero .paw{margin:0 0 14px}
+  .hero h1{font-size:clamp(34px,8vw,54px);line-height:1.15;letter-spacing:.02em}
+  .hero .breadth{margin-left:0;font-size:18px}
+  .hero .rule{margin-left:0}
+  .hero .stats{text-align:left}
+  .core-grid{margin-left:0}
+  section{padding-top:44px}
+  section>h2{font-size:clamp(24px,6vw,32px);border-bottom:1px solid var(--line);padding-bottom:10px}
+  .case,.vcard,details.scene{box-shadow:0 2px 14px rgba(16,40,63,.08)}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  a,button,.chip,details.scene summary{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+  .case:hover,.vcard:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(16,40,63,.12)}
+  details.scene .body{animation:fadeSlide .45s ease}
+  @keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}details.scene .body{animation:none}}
+  .hero .mascot{width:220px;height:auto;display:block;margin:0 auto 6px;border-radius:50%;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 72%);mask-image:radial-gradient(circle,#000 62%,transparent 72%);animation:catFloat 3.2s ease-in-out infinite}
+  @keyframes catFloat{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-10px) rotate(1.2deg)}}
+  @media(prefers-reduced-motion:reduce){.hero .mascot{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" aria-label="目录"><div class="inner">
+      <a href="index.html">首页</a><a href="scenes.html">场景入口</a><a href="cases.html">案例墙</a><a href="verify.html">验真</a><a href="library.html">提示词库</a><a href="feedback.html">留言和建议</a>
+    </div></nav>
+  <section id="verify">
+    <h2>验真：AI 说的，怎么知道靠不靠谱？</h2>
+    <p class="sub">AI 干活很快，也会一本正经地说错。你是监督它的那个人——下面六招，每招都有一句能直接复制去问它的话。验一遍，再做决定。</p>
+    <div class="verify-grid" id="verifyGrid"></div>
+    <div class="redline">
+      <h3>这几件事，绝不能只信 AI</h3>
+      <ul>
+        <li><b>钱</b>：转账、投资、借贷——AI 帮你算、帮你列风险，最后一步自己核对账户和合同再动手。</li>
+        <li><b>健康</b>：诊断、用药、要不要手术——AI 帮你看懂报告、准备问题，结论听医生的。</li>
+        <li><b>法律</b>：合同、诉讼、签证身份——AI 帮你划重点、列清单，签字和提交前找专业人士或官方说法确认。</li>
+        <li><b>验证码和密码</b>：谁都不要给，包括 AI 和自称客服的人。AI 也永远不需要你的验证码。</li>
+      </ul>
+    </div>
+  </section>
+  <footer><p><a href="index.html" style="font-weight:900">← 回首页</a></p></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+var LIB = "prompts.html";
+
+/* ---------- data: 场景入口 ---------- */
+var ICONS = {
+  health:'<path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/>',
+  shop:'<path d="M4 7l1.5-3h13L20 7M4 7h16M4 7v13h16V7M9 20v-6h6v6"/>',
+  money:'<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 9.5h.01M18 15.5h.01"/>',
+  kid:'<path d="M4 19V6a2 2 0 0 1 2-2h14v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/>',
+  job:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/>',
+  trip:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/>',
+  home:'<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',
+  video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/>',
+  sprout:'<path d="M12 21v-8"/><path d="M12 13c0-3.5-2.5-6-7-6 0 4.5 2.5 7 7 6z"/><path d="M12 11c0-3.5 2.5-6 7-6 0 4.5-2.5 7-7 6z"/>'
+};
+var SCENES = [
+ {icon:'chat', t:'第一次用 AI', d:'不知道说什么？从一句大白话开始',
+  lead:'不用学提示词工程。把你想办的事像跟人说话一样说出来就行。',
+  prompts:[
+   ['不知道第一句说什么','我第一次用 AI，不知道说什么。请先问我今天想解决什么事，一次问一个问题，用大白话，慢慢来。'],
+   ['我说得很乱','我把事情说得很乱：[流水账或语音转文字]。请先帮我理清我到底想问什么，再回答。'],
+   ['听不懂就换说法','你刚才的回答我没看懂。请换成大白话：先说结论，再举个生活里的例子，只讲重点，短一点。'] ]},
+ {icon:'home', t:'做饭吃饭', d:'今天吃什么、冰箱剩菜怎么搭、给家人做点好的',
+  lead:'每天最愁的就是吃什么。把冰箱里有什么说给它听，它帮你搭一桌。',
+  prompts:[
+   ['今天吃什么','家里有[鸡蛋、韭菜、土豆等食材]，[几个人]吃饭，想吃得[清淡/下饭/快手]。请帮我搭一顿饭：几个菜、怎么做，一步一步说，时间别太长。'],
+   ['剩菜别浪费','冰箱里还剩[剩菜和食材]，请帮我想想能做成什么新菜，别浪费，做法简单一点。'],
+   ['给家人做点好的','家里有[老人/孩子/病人]，吃饭要注意[少盐/软烂/忌口]。请帮我安排三天的家常菜，营养够、做法不难，买菜清单也列出来。'] ]},
+ {icon:'kid', t:'孩子学习', d:'辅导不代写、计划排出来、兴趣带起来',
+  lead:'你不用全会，AI 陪练，你定规则、看结果。',
+  prompts:[
+   ['作业辅导不代写','孩子[年级]这道题不会：[题目]。请不要直接给答案，用提问一步步引导他自己想出来；他答错时给提示，最后让他复述一遍思路。'],
+   ['一周学习计划','孩子[年级]，弱项是[科目或习惯]，每天能学[时长]。请排一份一周计划：每天做什么、做多久、怎么检查，周末留出玩的时间。'],
+   ['把兴趣变成学习','孩子最近迷[恐龙/太空/足球等]。请设计 3 个亲子小活动，顺带练[阅读/数学/英语]，材料家里就有，做完能聊出点东西。'] ]},
+ {icon:'health', t:'看病前', d:'看懂体检报告、把要问医生的话列好',
+  lead:'去医院之前先和 AI 过一遍，进诊室就不慌、不漏问。',
+  prompts:[
+   ['看懂体检报告','这是我的体检报告：[拍照或抄下异常项]。请用大白话逐项解释：这是什么、偏高偏低意味着什么、哪些要尽快复查、哪些观察就行。不要给我下诊断，最后帮我列一份就诊时要问医生的问题清单。'],
+   ['症状先整理','我[哪里不舒服、多久了、什么情况下加重]。请帮我整理成医生爱听的版本：什么时候开始、怎么变化、吃过什么药、有什么病史。再告诉我哪些情况出现要马上去急诊。'],
+   ['药和检查问清楚','医生让我[吃某种药 / 做某项检查]。请用大白话讲清：它是干什么的、怎么吃或怎么做、要注意什么、什么情况要回来找医生。'] ]},
+ {icon:'trip', t:'旅行', d:'行程、预算、带爸妈带娃都安排好',
+  lead:'去哪、住哪、每天怎么走、花多少钱——先让 AI 排一版，你再挑。',
+  prompts:[
+   ['排一版行程','我[几个人]去[目的地]玩[天数]，预算[金额]，喜欢[吃/逛/自然]，不想太赶。请按天排：住哪片区、每天去哪、怎么走、吃什么，标注要提前订的票。'],
+   ['带爸妈出行','带爸妈去[目的地]，他们[腿脚/饮食/作息情况]。请排一份慢节奏行程：少走路、午休留足、吃饭清淡，并列打包清单和注意事项。'],
+   ['机票酒店比一比','我想[日期]从[出发地]去[目的地]。请告诉我比价时看什么：总价含不含行李、退改规则、到达时间，并帮我把几个选项[粘贴选项]排个序说清理由。'] ]},
+ {icon:'home', t:'家里办事', d:'合同看重点、砍价写邮件、申诉有章法',
+  lead:'租房、装修、退费、投诉——文件先让 AI 划重点，你再决定签不签、怎么谈。',
+  prompts:[
+   ['合同划重点','这是[租房/装修/服务]合同：[粘贴或拍照]。请划出对我不利或容易踩坑的条款，用大白话解释，并列出签之前要问清的 5 个问题。'],
+   ['写一封砍价/申诉信','事情是这样：[经过]，我想要的结果是[退款/降价/维修]。请帮我写一封礼貌但坚定的邮件：讲清事实、引用对方承诺、给出期限。'],
+   ['办事清单','我要办[落户/办证/孩子入学等]，我的情况是[情况]。请列清单：去哪办、带什么材料、顺序怎么排、哪些能网上办，并提醒容易漏的。政策细节请标注让我去官方渠道确认。'] ]},
+ {icon:'job', t:'找工作', d:'简历改亮、面试陪练、谈薪有底',
+  lead:'把经历说给它听，它帮你写成别人看得懂的样子，再陪你练到不怵。',
+  prompts:[
+   ['简历改亮','这是我的简历：[粘贴]，想投[岗位]。请帮我改：突出和岗位相关的成果，能量化的量化，删掉空话，并说明每处为什么这样改。不要编造我没做过的事。'],
+   ['面试陪练','我要面[岗位]。请你当面试官，一次问一个问题，我答完你点评：哪里好、哪里虚、怎么补例子。先从自我介绍开始。'],
+   ['谈薪前算底牌','我拿到 offer：[薪资构成]，现在收入是[现状]。请帮我算总包、列出谈判时能谈的项（薪资、假期、入职时间等），并给我三句开口的话。'] ]},
+ {icon:'video', t:'用 AI 做短视频 / 做自媒体', d:'选题、口播脚本、标题字幕和剪辑思路',
+  lead:'把你的手艺、生活或经验拍出来。先让 AI 帮你想选题、顺口播，你负责真实出镜。',
+  prompts:[
+   ['先定选题','我想做短视频/自媒体，我的身份或手艺是[修车/做饭/开店/带娃等]，平时生活里常遇到[场景]，想吸引[想看的人]。请帮我列 20 个普通人爱看的选题，按「最容易拍、不用花钱」排序，并说明每条开头第一句话怎么说。'],
+   ['写口播脚本','我要拍一条[时长，如一分钟]短视频，主题是[主题]，我的经历是[你的真实情况]。请写一份像我平时说话的口播稿：开头先说结果或问题，中间讲清三步，结尾留一个能让大家评论的问题。不要夸大，不要念广告词。'],
+   ['标题字幕和剪辑','这是我拍好的视频内容：[粘贴口播稿或简单描述画面]，准备发到[抖音/快手/小红书/视频号]。请帮我想 5 个标题、配一段简介和字幕分行，再告诉我剪辑时保留哪几处、删掉哪几处、封面大字写什么。'] ]},
+ {icon:'sprout', t:'用 AI 找个副业', d:'先盘点你擅长什么，再匹配能赚钱的方向',
+  lead:'副业不一定要学新本事。有人嘴皮子利索、会聊天，有人做饭好吃，有人咖啡冲得好，有人带孩子有耐心——这些日常长处，都可能变成别人愿意付钱的服务。先盘点自己，再选方向。',
+  prompts:[
+   ['先盘点我擅长什么','我想多一份收入，但不知道从哪开始。请先陪我盘点自己：一次问我一个问题，问清我平时最拿手的事（比如会说话聊天、会做饭、会冲咖啡、会照顾孩子、会修东西、会手工等）、别人常夸我什么、每周能拿出[几小时]、手边有[手机/车/工具/场地等]、不想做[露脸/囤货/跑远路等]。问完后，把我的长处整理成一张清单，再结合清单给我 5 个副业方向，说明每个方向用上了我哪项长处、谁会付钱、第一单从哪来，并按「最容易开始」排序。'],
+   ['最小成本试一周','我想用我擅长的[你的长处，如做饭/聊天/冲咖啡/带孩子]试试[选定的副业方向]，预算只有[金额，最好是零]，每天能花[时长]。请帮我排一个 7 天小试验：每天只做一件具体的事，怎么找到前 3 个愿意试的人，出现什么信号说明值得继续，什么情况就及时停下。'],
+   ['定价和接单话术','我准备用我擅长的[你的长处]提供[服务或产品]，成本是[材料/时间/路费等]，同行大概收[参考价，不知道就写不知道]。请帮我定三个价格档次，算清每单实际赚多少，再写一段介绍自己的话和回复咨询的话：说清能做什么、多久交付、怎么付款，不夸大、不承诺做不到的事。'] ]},
+ {icon:'shop', t:'做小生意', d:'算毛利、定价、回客人消息、回差评',
+  lead:'开店、摆摊、做副业——算账和写字这两件最耗人的事，先交给 AI。',
+  prompts:[
+   ['算一笔账，定个价','我卖[产品]，成本是[进货、房租、人工等]，一天大概卖[数量]。请帮我算毛利，看看定价[现价]合不合理，再给三个定价方案：走量、均衡、利润优先，各说清利弊。'],
+   ['回客人消息','客人问我[问题，如能不能便宜点/什么时候发货]，我开的是[什么店]。请帮我想一句回复：客气、说清楚、不乱承诺，像平时说话一样。'],
+   ['差评这样回','客人给了差评：[粘贴差评]。请帮我写一条回复：先道歉认领、说清我们改了什么、邀请他再来。语气真诚，不辩解、不甩锅。'] ]}
+];
+
+/* ---------- data: 案例墙（示例案例） ---------- */
+var CASE_CATS = ['全部','家里 · 家庭','身体 · 旅行 · 办事','工作 · 学习','赚钱 · 生意'];
+var CASES = [
+ {cat:'家里 · 家庭', t:'55岁不识字，她用说话学会了AI', comic:true,
+  intro:'她做了一辈子饭、家务，带大了孩子又带孙子。认字不多，不会说普通话。先把日子过顺，再慢慢拍视频——点图片，能听声音讲。',
+  panels:[
+   ['images/rural-1-v2.webp?v=20261219b','不会做新菜','家里有鸡蛋和韭菜，想做道新菜，又怕做不好。对着手机说一声，它就一步一步念给你听，跟着做就行啦。','','鸡蛋韭菜怎么做？'],
+   ['images/rural-2-v2.webp?v=20261219b','怕忘事','吃药、赶集，怕自己忘。对着手机说，明天下午三点提醒我吃药。到时候手机会出声喊你，不用记在心里。','','提醒我吃药'],
+   ['images/rural-3-v2.webp?v=20261219b','孙子挑食','孙子不爱吃饭，愁人。对着手机问问，它会给你几个能试的办法；要是严重，它还会提醒你去医院。','','孙子挑食怎么办？'],
+   ['images/rural-4-v2.webp?v=20261219b','拍做饭视频','把做饭拍下来，想发出去又不会写字。对着手机说，帮我想个标题、配上字幕，就好啦。','','想标题配字幕'],
+   ['images/rural-5-v2.webp?v=20261219b','有人看她做饭','慢慢地，很多人看她做饭过日子，还给她留言。想知道大家说什么，对着手机说一声，它就念给你听。','','看看留言'],
+   ['images/rural-6-v2.webp?v=20261219b','教姐妹一起用','她学会了，还教老姐妹一起用。不用认字，也不用打字，对着手机说话就行。','','教姐妹这样问']
+  ],
+  asks:[
+   ['问菜谱','我想做一道新菜，家里有鸡蛋和韭菜，你一步一步说给我听，我说「好了」你再说下一步。'],
+   ['让它提醒','提醒我明天下午三点吃药，到时候出声喊我。'],
+   ['问带娃','孙子不爱吃饭怎么办？先问我几个问题，再给我几个能试的办法，严重的情况提醒我去医院。'],
+   ['拍视频','帮我给这条做饭视频想个标题、配上字幕，话要像我平时说话，简单一点。']
+  ],
+  outro:'不识字不是障碍，因为从头到尾不需要识字：她负责生活，AI负责文字。她学AI的过程，就是她最好的作品。'},
+ {cat:'赚钱 · 生意', t:'农村修车司机，把手艺做成了副业账号', who:'在中国农村修车、开车，也干过农活的他',
+  stuck:'手艺是真的，活却只靠周边熟客，农忙时忙不过来、农闲时收入不稳；想拍短视频分享修车知识，又不会写文案、不会剪辑，更怕拍出来没人看。',
+  ask:'「我是农村修车的，也干过农活，会修汽车和常用农机。请陪我一步步把手艺做成副业：先列 20 个普通人最常遇到的用车问题，从换轮胎、看电瓶、听异响开始；每个问题帮我写成一分钟短视频的口播稿，话要像我平时说话，再教我怎么拍、怎么剪。按季节排选题——农忙前讲农机保养，冬天讲防冻和打不着火。评论区有人提问，帮我想怎么回复；等有人愿意学，再帮我设计教别人用 AI 解决问题的分享。一步一步来，别让我一上来就投钱。」',
+  done:'他先从最拿手的「换轮胎」拍起，一条讲清千斤顶放哪、螺丝按什么顺序紧，AI 帮他顺口播、配字幕、想标题；慢慢又拍农机保养、冬天打不着火怎么办，赶在农忙和换季前发，村里和周边的人开始收藏转发。账号有了流量，附近修车、保养的活找上门，顺带卖常用配件；后来他还开小课，教乡亲们换轮胎、看简单故障，也教大家怎么用 AI 查问题、写清单——原来的手艺没丢，反而多了一条赚钱的副业路。',
+  saved:'省下报班学拍视频、学运营的钱，也没盲目投流；更重要的是，AI 把他脑子里多年的经验一步步整理成了别人能学、能转发的内容——人还是那个人，手艺还是那门手艺，只是被更多人看见了。'},
+ {cat:'赚钱 · 生意', t:'有教学经验的老师，从零开起托儿所', who:'在中国超一线城市教过多年书、想自己创业的老师',
+  stuck:'懂孩子、懂教学，但开托儿所是另一回事：选址、证照、定价、招生、排班、记账，一样没做过，还怕忙起来顾不上自己家。',
+  ask:'「我想在[城市和区域]开一家托儿所，目标是[年龄段]的孩子。请先帮我做市场调研清单和证照合规清单，再比较几个选址的租金与周边需求，算一版定价和盈亏平衡；开业后招生文案、家长沟通模板、排班表和记账表也一步步陪我做，数字我来核、决定我来定。」',
+  done:'从调研、选址、办证照清单到定价招生，一步步落地，托儿所从无到有开了起来，孩子招满后有了稳定收入；排班、家长通知、账目都用 AI 先打草稿、她审核拍板，晚上能按时回家陪家人，周末的家庭安排也提前排进表里。',
+  saved:'省下自己摸索创业的弯路和请顾问的钱，更重要的是时间：重复的文案、表格、沟通先让 AI 干，她只做决定和陪孩子——事业做起来了，家庭也管好了。'},
+ {cat:'赚钱 · 生意', t:'上班族做手工副业，先算清再开卖', who:'白天上班、晚上做手工皂的她',
+  stuck:'做得出来，但定价全靠猜，怕卖贵了没人买、卖便宜了白忙。',
+  ask:'「材料、包装、快递成本是这些，我一晚上能做 20 块。请算成本，给我走量、均衡、利润三个定价，并写两条朋友圈文案。」',
+  done:'拿到一张成本表和三个定价方案，选了均衡价；文案改了两句就发了，第一批先卖给同事试水。',
+  saved:'省下自己试错定价的几周，也没一上来就囤一堆材料。'},
+ {cat:'赚钱 · 生意', t:'小吃店老板把菜单重新算了一遍', who:'开社区小吃店的店主',
+  stuck:'生意看着热闹，月底一算没剩多少，不知道哪道菜在亏。',
+  ask:'「这是每道菜的食材成本和售价、一天卖多少份。帮我算毛利，标出亏的和最赚钱的，给调价和推菜建议。」',
+  done:'发现两道招牌菜毛利最薄，把套餐组合换了主推款，差评回复也让 AI 先打草稿。',
+  saved:'省下请人算账的钱，算账从半天变成一顿饭功夫。'},
+ {cat:'赚钱 · 生意', t:'摆摊前先让 AI 泼盆冷水', who:'想在夜市摆摊卖饰品的年轻人',
+  stuck:'看别人摆摊赚钱，自己进多少货、卖多少钱心里没底。',
+  ask:'「摊位费一天这些，进货价这些，我想卖这个价。帮我算一天要卖多少才回本，卖不完怎么办，给我一个保守的进货量。」',
+  done:'回本线一算，首批进货砍了一半，先小批量试三天再决定要不要加码。',
+  saved:'少压了一批货，试错成本降到自己能承受的范围。'},
+ {cat:'工作 · 学习', t:'行政把周报从两小时压到二十分钟', who:'每周要汇总各部门进度的行政',
+  stuck:'各部门发来的东西格式五花八门，每周拼周报拼到头疼。',
+  ask:'「这是各部门本周发我的原文。按项目整理成周报：进展、风险、下周计划，数字保留原样，没写清的标出来我去问。」',
+  done:'周报初稿一次成型，她只核对数字、补两句判断就发了。',
+  saved:'每周省一个多小时，数字她自己验过才发，不怕出错。'},
+ {cat:'工作 · 学习', t:'转行的人用 AI 陪练面试', who:'想从销售转运营的他',
+  stuck:'简历投出去没回音，面试一紧张就说不到点上。',
+  ask:'「这是我的经历和想投的岗位。先帮我改简历别编造，再当面试官一次问一个问题，答完点评哪里虚。」',
+  done:'简历按岗位重排了成果，面试练了三轮，把两个项目故事讲顺了。',
+  saved:'省下报面试培训班的钱，练习时间自己说了算。'},
+ {cat:'工作 · 学习', t:'成人学英语，从开口说开始', who:'工作要用英语、多年没开口的她',
+  stuck:'单词背了不少，一到开会就卡壳，越怕说错越不说。',
+  ask:'「陪我练明天会议要说的三件事：先帮我写成简单句，再一句句陪我读、纠发音，最后模拟提问。」',
+  done:'开会前练熟了自己的部分，被追问时也能用简单句接住。',
+  saved:'不用等报班开课，通勤路上就能练。'},
+ {cat:'家里 · 家庭', t:'一家人的账单大体检', who:'管家里钱的妈妈',
+  stuck:'每月钱都花完了，说不清花在哪，订阅扣费一堆。',
+  ask:'「这是上个月流水（卡号已隐去）。分类汇总，指出能砍的订阅和重复支出，估算每月能省多少。」',
+  done:'揪出三个忘了取消的订阅和两笔重复扣费，顺手做了下月预算。',
+  saved:'每月固定省下一笔，账目第一次看得明明白白。'},
+ {cat:'家里 · 家庭', t:'带娃辅导：AI 引导，家长定规则', who:'陪三年级孩子写作业的爸爸',
+  stuck:'数学题自己会做，但一讲就吵，孩子等着报答案。',
+  ask:'「这道题不要给答案，用提问一步步引导孩子想出来，答错给提示，最后让他复述思路。」',
+  done:'孩子自己算出来了，还复述了一遍；爸爸只在旁边看，定了「先自己想、AI 只给提示」的规矩。',
+  saved:'少吵了很多架，孩子也没养成抄答案的习惯。'},
+ {cat:'家里 · 家庭', t:'教爸妈用手机，语音备忘先行', who:'在外地工作的女儿',
+  stuck:'爸妈记性不好，要买的东西、要办的事转头就忘，教手机功能又记不住步骤。',
+  ask:'「帮我设计一套爸妈能用的语音备忘：他们说话、你整理成清单读回来确认。再给我大字版操作步骤，我打印贴墙上。」',
+  done:'爸妈对着手机说话就能记事，墙上贴了大字步骤，女儿远程也能照着念给他们听。',
+  saved:'少了很多「妈你再说一遍」的电话，爸妈自己更有底气。'},
+ {cat:'身体 · 旅行 · 办事', t:'体检报告先看懂，再去问医生', who:'拿到体检报告一堆箭头的他',
+  stuck:'报告上好几个↑↓，网上越查越慌，不知道哪个要紧。',
+  ask:'「这是我的异常项。用大白话逐项解释，哪些尽快复查、哪些观察就行，不要下诊断，最后列就诊要问医生的问题。」',
+  done:'心里有谱了，带着问题清单去复查，医生逐条答完，还约了下次复检时间。',
+  saved:'省下半夜刷手机吓自己的时间，就诊一次问全。'},
+ {cat:'身体 · 旅行 · 办事', t:'带爸妈旅行，行程慢下来', who:'第一次带父母出远门的她',
+  stuck:'想带爸妈玩好，又怕行程太赶、吃不惯、走不动。',
+  ask:'「带爸妈去这座城市玩四天，他们腿脚慢、吃清淡、要午休。排慢节奏行程，标注少走路的路线和打包清单。」',
+  done:'每天只排一到两个点，住宿选在地铁口，爸妈玩得尽兴也没累着。',
+  saved:'省下自己查攻略拼行程的几个晚上。'},
+ {cat:'身体 · 旅行 · 办事', t:'租房合同签前划重点', who:'第一次在外租房的毕业生',
+  stuck:'合同十几页，押金、退租、维修条款看得云里雾里，中介催着签。',
+  ask:'「这是租房合同。划出对我不利的条款用大白话解释，列出签之前要问清的 5 个问题。」',
+  done:'问清了押金退还条件和维修责任，把口头承诺写进了补充条款才签。',
+  saved:'避免了退租时扯皮，签字的手稳了很多。'}
+];
+
+/* ---------- data: 验真 ---------- */
+var VERIFY = [
+ {t:'要来源，并且点开看', p:'让它给出处只是第一步——点开原文，确认真的有这句话、这个数字。AI 编书名、编链接是常事，点不开的来源等于没有。',
+  prompt:'请回答这个问题，并逐条给出处链接。查不到可靠出处的，明确写「未确认」，不要编造书名、条文和数据。问题是：[你的问题]'},
+ {t:'换个问法，再问一遍', p:'同一件事换种说法、或者故意问反面。两次答案对不上，说明它自己也没把握，这时别急着信任何一版。',
+  prompt:'刚才你说[它的结论]。现在请站在反面：这个结论可能错在哪？有哪些反例或例外？'},
+ {t:'数字，自己算一遍', p:'金额、百分比、日期、剂量——凡是数字，拿计算器复算。AI 算术经常悄悄出错，算给你看的过程也要核。',
+  prompt:'请把刚才的计算一步步列出来，每一步写清用的数字和公式，我要自己复算一遍。'},
+ {t:'两个 AI 对照着看', p:'重要问题问两个不同的 AI，答案一致的部分可信度高；打架的地方，就是你要去查原始出处的地方。',
+  prompt:'两个 AI 对这个问题说法不同：[粘贴两种说法]。请对比分歧在哪、各自证据是什么，告诉我该去查什么原始来源定夺。'},
+ {t:'查原始出处，不看转述', p:'新闻找首发媒体，政策找官网原文，产品找说明书。转述越传越走样，原始出处才是你做决定的依据。',
+  prompt:'这个说法我是在[群里/短视频/文章]看到的：[说法]。请帮我追溯它最早从哪来、有没有官方或原始来源支持，哪些部分是夸大的。'},
+ {t:'让它说清「不确定在哪」', p:'靠谱的回答会标明边界。逼它把没把握的地方说出来，你就知道哪部分能用、哪部分要另查。',
+  prompt:'请复盘你刚才的回答：哪些是确定的事实，哪些是推测，哪些你其实不确定？不确定的部分我该去哪核实？'}
+];
+
+/* ---------- render helpers ---------- */
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* [黄色部分] -> <mark> */
+function hl(s){return esc(s).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>');}
+function promptBox(title, text){
+  return '<div class="prompt"><p class="pt">'+esc(title)+'</p><p class="px">'+hl(text)+'</p>'+
+    '<button type="button" class="copy" data-copy="'+esc(text)+'">📋 点这里复制这句</button></div>';
+}
+
+/* scenes */
+document.getElementById('sceneGrid').innerHTML = SCENES.map(function(s){
+  return '<details class="scene"><summary>'+
+    '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[s.icon]+'</svg></span>'+
+    '<span><span class="t">'+esc(s.t)+'</span><br><span class="d">'+esc(s.d)+'</span></span>'+
+    '<span class="chev" aria-hidden="true">›</span></summary>'+
+    '<div class="body"><p class="lead">'+esc(s.lead)+'</p>'+
+    s.prompts.map(function(p){return promptBox(p[0],p[1]);}).join('')+
+    '<a class="more-link" href="'+LIB+'" target="_blank" rel="noopener">这类事在提示词库里还有更多，初阶到高阶都有 ↗</a>'+
+    '</div></details>';
+}).join('');
+
+/* cases + filter */
+var chipsEl = document.getElementById('caseChips');
+chipsEl.innerHTML = CASE_CATS.map(function(c,i){
+  return '<button type="button" class="chip" data-cat="'+esc(c)+'" aria-pressed="'+(i===0)+'">'+esc(c)+'</button>';
+}).join('');
+document.getElementById('caseGrid').innerHTML = CASES.map(function(c){
+  if(c.comic){
+    return '<article class="case comic-case" data-cat="'+esc(c.cat)+'"><span class="tag">'+esc(c.cat)+' · 示例案例 · 图片版</span>'+
+      '<h3>'+esc(c.t)+'</h3><p class="comic-intro">'+esc(c.intro)+'</p>'+
+      '<div class="comic-grid">'+c.panels.map(function(p){
+        return '<button type="button" class="panel" data-speak="'+esc(p[2])+'" data-audio="'+esc(p[3]||'')+'" aria-label="'+esc(p[1])+'，点一下听声音">'+
+          '<span class="imgwrap"><img src="'+esc(p[0])+'" alt="'+esc(p[1])+'" loading="lazy" width="900" height="673">'+
+          (p[4]?'<span class="ask-overlay">「'+esc(p[4])+'」</span>':'')+'</span>'+
+          '<span class="cap">'+esc(p[1])+'</span><span class="listen">🔊 点这里听一听</span></button>';
+      }).join('')+'</div>'+
+'</article>';
+  }
+  return '<article class="case" data-cat="'+esc(c.cat)+'"><span class="tag">'+esc(c.cat)+' · 示例案例</span>'+
+    '<h3>'+esc(c.t)+'</h3><dl>'+
+    '<dt>谁</dt><dd>'+esc(c.who)+'</dd>'+
+    '<dt>原来卡在哪</dt><dd>'+esc(c.stuck)+'</dd>'+
+    '<dt>怎么问 AI</dt><dd class="ask">'+esc(c.ask)+'</dd>'+
+    '<dt>办成了什么</dt><dd>'+esc(c.done)+'</dd>'+
+    '<dt>省了什么</dt><dd class="saved">'+esc(c.saved)+'</dd>'+
+    '</dl></article>';
+}).join('');
+chipsEl.addEventListener('click', function(e){
+  var btn = e.target.closest('.chip'); if(!btn) return;
+  chipsEl.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed', b===btn);});
+  var cat = btn.getAttribute('data-cat');
+  document.querySelectorAll('#caseGrid .case').forEach(function(card){
+    card.hidden = !(cat==='全部' || card.getAttribute('data-cat')===cat);
+  });
+});
+
+/* verify */
+document.getElementById('verifyGrid').innerHTML = VERIFY.map(function(v,i){
+  return '<div class="vcard"><h3><span class="n">'+(i+1)+'</span>'+esc(v.t)+'</h3><p>'+esc(v.p)+'</p>'+
+    promptBox('复制去问它', v.prompt)+'</div>';
+}).join('');
+
+/* copy */
+var toast = document.getElementById('toast'), toastTimer;
+function showToast(msg){
+  toast.textContent = msg; toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){toast.classList.remove('show');}, 2600);
+}
+/* comic panels: tap to listen (pre-generated audio, speechSynthesis fallback) */
+var panelAudio = null, panelBtn = null;
+function resetListenBtn(){ if(panelBtn){ var l=panelBtn.querySelector('.listen'); if(l) l.textContent='🔊 点这里听一听'; } }
+function speakFallback(text){
+  if(!('speechSynthesis' in window)){ showToast('这个浏览器不能出声，看看图片和大字'); return; }
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; u.rate = 0.85; u.volume = 1;
+  var voices = speechSynthesis.getVoices() || [];
+  var zh = voices.filter(function(v){ return /^zh/i.test(v.lang||''); })[0];
+  if(zh) u.voice = zh;
+  speechSynthesis.resume();
+  speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(e){
+  var panel = e.target.closest('[data-speak]'); if(!panel) return;
+  var text = panel.getAttribute('data-speak');
+  var src = panel.getAttribute('data-audio');
+  if(panelAudio && panelBtn === panel && !panelAudio.paused){
+    panelAudio.pause(); resetListenBtn(); return;
+  }
+  if(panelAudio){ panelAudio.pause(); panelAudio.currentTime = 0; }
+  resetListenBtn();
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  if(!src){ speakFallback(text); showToast('正在读：' + text.split('。')[0]); return; }
+  panelAudio = new Audio(src);
+  panelBtn = panel;
+  var lbl = panel.querySelector('.listen');
+  panelAudio.addEventListener('ended', resetListenBtn);
+  panelAudio.addEventListener('error', function(){ resetListenBtn(); speakFallback(text); });
+  var pr = panelAudio.play();
+  if(lbl) lbl.textContent = '⏸ 点这里暂停';
+  showToast('正在读：' + text.split('。')[0]);
+  if(pr && pr.catch) pr.catch(function(){ resetListenBtn(); speakFallback(text); });
+});
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-copy]'); if(!btn) return;
+  var text = btn.getAttribute('data-copy');
+  function done(){
+    btn.textContent = '已复制 ✓'; btn.classList.add('done');
+    setTimeout(function(){btn.textContent='📋 点这里复制这句';btn.classList.remove('done');}, 2200);
+    showToast('已复制——粘贴到 AI 对话里，黄色部分换成你的情况');
+  }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }
+    catch(err){ showToast('复制没成功，长按这段文字手动复制'); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+});
+</script>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.core,.vcard,details.scene');
+  els.forEach(function(el){el.classList.add('reveal')});
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:0,rootMargin:'0px 0px -5% 0px'});
+  els.forEach(function(el){io.observe(el)});setTimeout(function(){els.forEach(function(el){el.classList.add('in')})},1500);
+})();
+</script>
+</body>
+</html>
