@@ -172,6 +172,26 @@
     border-radius:999px;padding:11px 20px;opacity:0;transition:all .25s;z-index:50;max-width:92vw;text-align:center}
   #toast.show{transform:translate(-50%,0);opacity:1}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+
+  /* magazine layout + smooth transitions */
+  .wrap{max-width:920px}
+  .hero{text-align:left;padding:48px 4px 20px;border-bottom:3px double var(--line)}
+  .hero .paw{margin:0 0 14px}
+  .hero h1{font-size:clamp(34px,8vw,54px);line-height:1.15;letter-spacing:.02em}
+  .hero .breadth{margin-left:0;font-size:18px}
+  .hero .rule{margin-left:0}
+  .hero .stats{text-align:left}
+  .core-grid{margin-left:0}
+  section{padding-top:44px}
+  section>h2{font-size:clamp(24px,6vw,32px);border-bottom:1px solid var(--line);padding-bottom:10px}
+  .case,.vcard,details.scene{box-shadow:0 2px 14px rgba(33,49,46,.06)}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  a,button,.chip,details.scene summary{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+  .case:hover,.vcard:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(33,49,46,.10)}
+  details.scene .body{animation:fadeSlide .45s ease}
+  @keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}details.scene .body{animation:none}}
 </style>
 </head>
 <body>
@@ -591,6 +611,16 @@ document.addEventListener('click', function(e){
     navigator.clipboard.writeText(text).then(done, fallback);
   } else { fallback(); }
 });
+</script>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('section,.core,.case,.vcard');
+  els.forEach(function(el){el.classList.add('reveal')});
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.08});
+  els.forEach(function(el){io.observe(el)});
+})();
 </script>
 </body>
 </html>
