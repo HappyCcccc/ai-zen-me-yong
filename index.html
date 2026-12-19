@@ -105,6 +105,15 @@
   .case dd{margin:2px 0 0}
   .case .ask{background:var(--mint2);border-radius:10px;padding:8px 12px;font-size:14.5px}
   .case .saved{color:var(--amber);font-weight:800}
+  .case.comic-case{grid-column:1/-1}
+  .comic-intro{font-size:16px;margin:0 0 12px}
+  .comic-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(min-width:640px){.comic-grid{grid-template-columns:1fr 1fr 1fr}}
+  .panel{border:0;padding:0;background:none;cursor:pointer;text-align:center;border-radius:14px}
+  .panel img{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line)}
+  .panel .cap{display:block;font-size:19px;font-weight:900;color:var(--teal-dark);padding:7px 2px 2px}
+  .panel .listen{display:block;font-size:13px;color:var(--muted);padding-bottom:4px}
+  .panel:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 
   /* ---------- verify ---------- */
   .verify-grid{display:grid;grid-template-columns:1fr;gap:12px}
@@ -304,6 +313,17 @@ var SCENES = [
 /* ---------- data: 案例墙（示例案例） ---------- */
 var CASE_CATS = ['全部','赚钱 · 生意','工作 · 学习','管钱 · 家庭','身体 · 旅行 · 办事'];
 var CASES = [
+ {cat:'管钱 · 家庭', t:'55岁不识字，她用说话学会了AI', comic:true,
+  intro:'她做了一辈子饭、家务，带大了孩子又带孙子。认字不多，不会说普通话。先把日子过顺，再慢慢拍视频——点图片，能听声音讲。',
+  panels:[
+   ['images/panel-1-caipu.webp','菜谱问问AI','菜谱问问AI。冰箱里剩什么，说给AI听，它出声报菜谱，一步一步来。'],
+   ['images/panel-2-jishi.webp','记事问问AI','记事问问AI。吃药、赶集、交电费，说一句它记下，到时候出声提醒。'],
+   ['images/panel-3-daiwa.webp','带娃问问AI','带娃问问AI。孩子作业不会、挑食，先问AI怎么办，严重了去医院。'],
+   ['images/panel-4-paishipin.webp','拍视频问问AI','拍视频问问AI。家人帮她架好手机，她做饭的样子拍下来，就是素材。'],
+   ['images/panel-5-yourenkan.webp','有人看她做饭','有人看她做饭。评论AI读给她听，她说话回复，AI帮她发出去。'],
+   ['images/panel-6-jiaojimei.webp','教姐妹问问AI','教姐妹问问AI。老姐妹来串门，她教人家对着手机说话。']
+  ],
+  outro:'不识字不是障碍，因为从头到尾不需要识字：她负责生活，AI负责文字。她学AI的过程，就是她最好的作品。'},
  {cat:'赚钱 · 生意', t:'农村修车司机，把手艺做成了副业账号', who:'在中国农村修车、开车，也干过农活的他',
   stuck:'手艺是真的，活却只靠周边熟客，农忙时忙不过来、农闲时收入不稳；想拍短视频分享修车知识，又不会写文案、不会剪辑，更怕拍出来没人看。',
   ask:'「我是农村修车的，也干过农活，会修汽车和常用农机。请陪我一步步把手艺做成副业：先列 20 个普通人最常遇到的用车问题，从换轮胎、看电瓶、听异响开始；每个问题帮我写成一分钟短视频的口播稿，话要像我平时说话，再教我怎么拍、怎么剪。按季节排选题——农忙前讲农机保养，冬天讲防冻和打不着火。评论区有人提问，帮我想怎么回复；等有人愿意学，再帮我设计教别人用 AI 解决问题的分享。一步一步来，别让我一上来就投钱。」',
@@ -419,6 +439,16 @@ chipsEl.innerHTML = CASE_CATS.map(function(c,i){
   return '<button type="button" class="chip" data-cat="'+esc(c)+'" aria-pressed="'+(i===0)+'">'+esc(c)+'</button>';
 }).join('');
 document.getElementById('caseGrid').innerHTML = CASES.map(function(c){
+  if(c.comic){
+    return '<article class="case comic-case" data-cat="'+esc(c.cat)+'"><span class="tag">'+esc(c.cat)+' · 示例案例 · 图片版</span>'+
+      '<h3>'+esc(c.t)+'</h3><p class="comic-intro">'+esc(c.intro)+'</p>'+
+      '<div class="comic-grid">'+c.panels.map(function(p){
+        return '<button type="button" class="panel" data-speak="'+esc(p[2])+'" aria-label="'+esc(p[1])+'，点一下听声音">'+
+          '<img src="'+esc(p[0])+'" alt="'+esc(p[1])+'" loading="lazy" width="640" height="1138">'+
+          '<span class="cap">'+esc(p[1])+'</span><span class="listen">🔊 点图听声音</span></button>';
+      }).join('')+'</div>'+
+      '<p class="comic-intro" style="margin:12px 0 0"><b>'+esc(c.outro)+'</b></p></article>';
+  }
   return '<article class="case" data-cat="'+esc(c.cat)+'"><span class="tag">'+esc(c.cat)+' · 示例案例</span>'+
     '<h3>'+esc(c.t)+'</h3><dl>'+
     '<dt>谁</dt><dd>'+esc(c.who)+'</dd>'+
@@ -450,6 +480,16 @@ function showToast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){toast.classList.remove('show');}, 2600);
 }
+/* comic panels: tap to listen */
+document.addEventListener('click', function(e){
+  var panel = e.target.closest('[data-speak]'); if(!panel) return;
+  var text = panel.getAttribute('data-speak');
+  if(!('speechSynthesis' in window)){ showToast('这个浏览器不能出声，看看图片和大字'); return; }
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; u.rate = 0.9;
+  speechSynthesis.speak(u);
+});
 document.addEventListener('click', function(e){
   var btn = e.target.closest('[data-copy]'); if(!btn) return;
   var text = btn.getAttribute('data-copy');
