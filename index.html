@@ -94,8 +94,10 @@
     padding:12px 14px;margin:10px 0}
   .prompt .pt{font-weight:800;font-size:14.5px;color:var(--teal-dark);margin:0 0 4px}
   .prompt .px{margin:0;font-size:15px}
-  .copy{margin-top:10px;min-height:40px;padding:7px 18px;border-radius:999px;
-    border:1.5px solid var(--teal);background:#fff;color:var(--teal-dark);font-weight:700;font-size:14.5px}
+  .copy{display:block;width:100%;margin-top:12px;min-height:56px;padding:14px 18px;border-radius:14px;
+    border:2.5px solid var(--teal-dark);background:var(--teal);color:#fff;font-weight:900;font-size:18px;
+    box-shadow:0 3px 0 var(--teal-dark);cursor:pointer}
+  .copy:active{transform:translateY(2px);box-shadow:none}
   .copy.done{background:var(--teal);color:#fff}
   .more-link{display:inline-flex;align-items:center;min-height:40px;font-weight:700;text-decoration:none}
   .more-link:hover{text-decoration:underline}
@@ -124,7 +126,16 @@
   .panel{border:0;padding:0;background:none;cursor:pointer;text-align:center;border-radius:14px}
   .panel img{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line)}
   .panel .cap{display:block;font-size:19px;font-weight:900;color:var(--teal-dark);padding:7px 2px 2px}
-  .panel .listen{display:block;margin:6px auto 4px;padding:12px 18px;font-size:18px;font-weight:900;color:#fff;background:var(--teal);border-radius:999px}
+  .panel .listen{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:68px;
+    margin:8px 0 6px;padding:16px 8px;font-size:23px;line-height:1.25;font-weight:900;color:#fff;
+    background:linear-gradient(180deg,#0d9668,#077a52);border:3px solid #045c3d;border-radius:16px;
+    box-shadow:0 4px 0 #045c3d,0 8px 18px rgba(4,92,61,.35);animation:listenPulse 1.8s ease-in-out infinite}
+  .panel:active .listen{transform:translateY(3px);box-shadow:0 1px 0 #045c3d}
+  @keyframes listenPulse{0%,100%{box-shadow:0 4px 0 #045c3d,0 0 0 0 rgba(13,150,104,.55)}
+    50%{box-shadow:0 4px 0 #045c3d,0 0 0 9px rgba(13,150,104,0)}}
+  @media(prefers-reduced-motion:reduce){.panel .listen{animation:none}}
+  .listen-hint{display:block;background:#fff3cd;border:2.5px dashed #b8860b;color:#5c4300;border-radius:14px;
+    padding:12px 14px;margin:0 0 12px;font-size:19px;font-weight:900;text-align:center}
   .panel:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
   .panel .imgwrap{position:relative;display:block}
   .panel .ask-overlay{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(255,252,240,.96);color:#123;border:2px solid var(--teal);border-radius:12px;padding:8px 6px;font-size:19px;line-height:1.3;font-weight:900}
@@ -462,7 +473,7 @@ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g
 function hl(s){return esc(s).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>');}
 function promptBox(title, text){
   return '<div class="prompt"><p class="pt">'+esc(title)+'</p><p class="px">'+hl(text)+'</p>'+
-    '<button type="button" class="copy" data-copy="'+esc(text)+'">复制这句</button></div>';
+    '<button type="button" class="copy" data-copy="'+esc(text)+'">📋 点这里复制这句</button></div>';
 }
 
 /* scenes */
@@ -486,14 +497,14 @@ document.getElementById('caseGrid').innerHTML = CASES.map(function(c){
   if(c.comic){
     return '<article class="case comic-case" data-cat="'+esc(c.cat)+'"><span class="tag">'+esc(c.cat)+' · 示例案例 · 图片版</span>'+
       '<h3>'+esc(c.t)+'</h3><p class="comic-intro">'+esc(c.intro)+'</p>'+
-      '<div class="comic-grid">'+c.panels.map(function(p){
+      '<span class="listen-hint">👇 点图片下面的绿色大按钮，就能听声音</span><div class="comic-grid">'+c.panels.map(function(p){
         return '<button type="button" class="panel" data-speak="'+esc(p[2])+'" data-audio="'+esc(p[3]||'')+'" aria-label="'+esc(p[1])+'，点一下听声音">'+
           '<span class="imgwrap"><img src="'+esc(p[0])+'" alt="'+esc(p[1])+'" loading="lazy" width="900" height="673">'+
           (p[4]?'<span class="ask-overlay">「'+esc(p[4])+'」</span>':'')+'</span>'+
-          '<span class="cap">'+esc(p[1])+'</span><span class="listen">🔊 听一听</span></button>';
+          '<span class="cap">'+esc(p[1])+'</span><span class="listen">🔊 点这里听一听</span></button>';
       }).join('')+'</div>'+
       '<h4 style="margin:16px 0 4px">怎么问 AI（她是说出来的，不用打字）</h4>'+
-      '<p class="comic-intro" style="margin:0 0 8px">下面这些话，她对着手机说就行；家人可以点「复制这句」，帮她粘贴或照着念给她听。</p>'+
+      '<p class="comic-intro" style="margin:0 0 8px">下面这些话，她对着手机说就行；家人可以点绿色大按钮「点这里复制这句」，帮她粘贴或照着念给她听。</p>'+
       (c.asks||[]).map(function(a){return promptBox(a[0],a[1]);}).join('')+
       '<p class="comic-intro" style="margin:12px 0 0"><b>'+esc(c.outro)+'</b></p></article>';
   }
@@ -530,7 +541,7 @@ function showToast(msg){
 }
 /* comic panels: tap to listen (pre-generated audio, speechSynthesis fallback) */
 var panelAudio = null, panelBtn = null;
-function resetListenBtn(){ if(panelBtn){ var l=panelBtn.querySelector('.listen'); if(l) l.textContent='🔊 听一听'; } }
+function resetListenBtn(){ if(panelBtn){ var l=panelBtn.querySelector('.listen'); if(l) l.textContent='🔊 点这里听一听'; } }
 function speakFallback(text){
   if(!('speechSynthesis' in window)){ showToast('这个浏览器不能出声，看看图片和大字'); return; }
   speechSynthesis.cancel();
@@ -559,7 +570,7 @@ document.addEventListener('click', function(e){
   panelAudio.addEventListener('ended', resetListenBtn);
   panelAudio.addEventListener('error', function(){ resetListenBtn(); speakFallback(text); });
   var pr = panelAudio.play();
-  if(lbl) lbl.textContent = '⏸ 暂停';
+  if(lbl) lbl.textContent = '⏸ 点这里暂停';
   showToast('正在读：' + text.split('。')[0]);
   if(pr && pr.catch) pr.catch(function(){ resetListenBtn(); speakFallback(text); });
 });
@@ -568,7 +579,7 @@ document.addEventListener('click', function(e){
   var text = btn.getAttribute('data-copy');
   function done(){
     btn.textContent = '已复制 ✓'; btn.classList.add('done');
-    setTimeout(function(){btn.textContent='复制这句';btn.classList.remove('done');}, 2200);
+    setTimeout(function(){btn.textContent='📋 点这里复制这句';btn.classList.remove('done');}, 2200);
     showToast('已复制——粘贴到 AI 对话里，黄色部分换成你的情况');
   }
   function fallback(){
