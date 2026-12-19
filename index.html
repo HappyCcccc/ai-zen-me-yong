@@ -422,7 +422,7 @@ function promptBox(title, text){
 }
 
 /* scenes */
-document.getElementById('sceneGrid').innerHTML = SCENES.map(function(s){
+var _sg=document.getElementById('sceneGrid'); if(_sg) _sg.innerHTML = SCENES.map(function(s){
   return '<details class="scene"><summary>'+
     '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[s.icon]+'</svg></span>'+
     '<span><span class="t">'+esc(s.t)+'</span><br><span class="d">'+esc(s.d)+'</span></span>'+
@@ -435,10 +435,10 @@ document.getElementById('sceneGrid').innerHTML = SCENES.map(function(s){
 
 /* cases + filter */
 var chipsEl = document.getElementById('caseChips');
-chipsEl.innerHTML = CASE_CATS.map(function(c,i){
+if(chipsEl) chipsEl.innerHTML = CASE_CATS.map(function(c,i){
   return '<button type="button" class="chip" data-cat="'+esc(c)+'" aria-pressed="'+(i===0)+'">'+esc(c)+'</button>';
 }).join('');
-document.getElementById('caseGrid').innerHTML = CASES.map(function(c){
+var _cg=document.getElementById('caseGrid'); if(_cg) _cg.innerHTML = CASES.map(function(c){
   if(c.comic){
     return '<article class="case comic-case" data-cat="'+esc(c.cat)+'"><span class="tag">'+esc(c.cat)+' · 示例案例 · 图片版</span>'+
       '<h3>'+esc(c.t)+'</h3><p class="comic-intro">'+esc(c.intro)+'</p>'+
@@ -459,7 +459,7 @@ document.getElementById('caseGrid').innerHTML = CASES.map(function(c){
     '<dt>省了什么</dt><dd class="saved">'+esc(c.saved)+'</dd>'+
     '</dl></article>';
 }).join('');
-chipsEl.addEventListener('click', function(e){
+if(chipsEl) chipsEl.addEventListener('click', function(e){
   var btn = e.target.closest('.chip'); if(!btn) return;
   chipsEl.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed', b===btn);});
   var cat = btn.getAttribute('data-cat');
@@ -469,7 +469,7 @@ chipsEl.addEventListener('click', function(e){
 });
 
 /* verify */
-document.getElementById('verifyGrid').innerHTML = VERIFY.map(function(v,i){
+var _vg=document.getElementById('verifyGrid'); if(_vg) _vg.innerHTML = VERIFY.map(function(v,i){
   return '<div class="vcard"><h3><span class="n">'+(i+1)+'</span>'+esc(v.t)+'</h3><p>'+esc(v.p)+'</p>'+
     promptBox('复制去问它', v.prompt)+'</div>';
 }).join('');
