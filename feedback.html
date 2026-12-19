@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="给《AI 怎么用》留言和提建议：想看什么案例、哪里看不懂、还想让 AI 帮你做什么，都可以写在这里。">
+<meta name="description" content="给《AI 怎么用》留言和提建议：想看什么案例、哪里看不懂、还想让 AI 帮你做什么，写一句就行，不用留名字。">
 <link rel="icon" href="data:,">
 <title>留言和建议 · AI 怎么用</title>
 <style>
-  :root{--bg:#f6f4ea;--card:#fffdf7;--ink:#1e2b26;--muted:#5f6f68;--teal:#0e6b5c;--teal-dark:#0a5246;--mint:#dcefe6;--mint2:#eef6f0;--line:#e3ddcb;--red:#b3402e;--radius:18px}
+  :root{--bg:#f6f4ea;--card:#fffdf7;--ink:#1e2b26;--muted:#5f6f68;--teal:#0e6b5c;--teal-dark:#0a5246;--mint:#dcefe6;--mint2:#eef6f0;--line:#e3ddcb;--radius:18px}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:17px;line-height:1.65}
   .wrap{max-width:680px;margin:0 auto;padding:0 16px 56px}
@@ -20,21 +20,17 @@
   .ideas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
   .ideas button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer}
   form{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
-  label{display:block;font-weight:800;font-size:17px;margin:18px 0 6px}
-  label:first-child{margin-top:0}
-  label .opt{color:var(--muted);font-weight:600;font-size:14px}
-  input,textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px}
-  textarea{min-height:150px;resize:vertical}
-  input:focus,textarea:focus{outline:3px solid var(--mint);border-color:var(--teal)}
-  .hint{color:var(--muted);font-size:14px;margin:6px 0 0}
-  .actions{display:grid;gap:12px;margin-top:24px}
-  .btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:14px 22px;border-radius:999px;border:2px solid var(--teal);font:inherit;font-weight:900;font-size:18px;background:#fff;color:var(--teal-dark);cursor:pointer;text-align:center}
+  label{display:block;font-weight:800;font-size:18px;margin:0 0 8px}
+  textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;min-height:180px;resize:vertical}
+  textarea:focus{outline:3px solid var(--mint);border-color:var(--teal)}
+  .hint{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+  .actions{display:grid;gap:12px;margin-top:22px}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:14px 22px;border-radius:999px;border:2px solid var(--teal);font:inherit;font-weight:900;font-size:19px;background:#fff;color:var(--teal-dark);cursor:pointer;text-align:center}
   .btn.primary{background:var(--teal);color:#fff}
-  .notice{background:#fdf0ec;border:1.5px solid #efc4b8;border-radius:var(--radius);padding:16px 18px;margin-top:18px;font-size:15.5px}
-  .notice b{color:var(--red)}
-  .how{background:var(--mint2);border:1px solid #cfe3d6;border-radius:var(--radius);padding:16px 18px;margin-top:18px;font-size:15.5px}
-  .how h2{margin:0 0 8px;font-size:18px;color:var(--teal-dark)}
-  .how ol{margin:0;padding-left:22px}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .ok{background:var(--mint2);border:1.5px solid #cfe3d6;border-radius:var(--radius);padding:20px;margin-top:18px;font-size:17px;display:none}
+  .ok b{color:var(--teal-dark);font-size:19px}
+  .alt{margin-top:20px;color:var(--muted);font-size:15px;text-align:center}
   #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:12px 22px;opacity:0;transition:all .25s;z-index:50;max-width:92vw;text-align:center}
   #toast.show{transform:translate(-50%,0);opacity:1}
 </style>
@@ -43,7 +39,7 @@
 <div class="wrap">
   <a class="back" href="index.html">← 回到《AI 怎么用》</a>
   <h1>留言和<span class="hl">建议</span></h1>
-  <p class="sub">想看什么案例？哪里看不懂？还想让 AI 帮你做什么？写下来告诉我们，这个网站就按大家真正需要的样子长。</p>
+  <p class="sub">想看什么案例？哪里看不懂？还想让 AI 帮你做什么？写下来就行，<b>不用留名字，不用注册</b>。</p>
   <div class="ideas" aria-label="不知道写什么，点一句开头">
     <button type="button" data-start="我想看一个这样的案例：">我想看这样的案例…</button>
     <button type="button" data-start="这里我没看懂：">这里没看懂…</button>
@@ -51,40 +47,42 @@
     <button type="button" data-start="我用 AI 办成了一件事：">我办成了一件事…</button>
   </div>
   <form id="fbForm">
-    <label for="who">你是谁 <span class="opt">（可选，比如：开小店的、带娃的妈妈、退休老师）</span></label>
-    <input id="who" type="text" autocomplete="off" placeholder="不写也可以">
-    <label for="msg">想说什么 / 建议</label>
-    <textarea id="msg" placeholder="大白话写就行，不用讲究格式。比如：我是农村修车的，想看怎么用 AI 接活。"></textarea>
-    <p class="hint">写得越具体，越容易帮上忙：你是谁、想办什么事、卡在哪一步。</p>
-    <label for="contact">联系方式 <span class="opt">（可选，想让我们回你再写）</span></label>
-    <input id="contact" type="text" autocomplete="off" placeholder="微信号 / 邮箱，不写也可以">
-    <p class="hint">提醒：用下面第一个按钮提交，留言会<b>公开显示</b>。不想公开的联系方式，不要写在这里。</p>
+    <label for="msg">想说什么，就写在这里</label>
+    <textarea id="msg" placeholder="大白话写就行。比如：我是农村修车的，想看怎么用 AI 接活。"></textarea>
+    <p class="hint">写得越具体，越容易帮上忙：想办什么事、卡在哪一步。</p>
     <div class="actions">
-      <button class="btn primary" type="submit">提交留言（去 GitHub 确认）</button>
+      <button class="btn primary" type="submit" id="sendBtn">发送留言</button>
       <button class="btn" type="button" id="copyBtn">复制留言，自己发给任何人</button>
     </div>
   </form>
-  <div class="notice"><b>先说清：</b>点「提交留言」会打开 GitHub，留言会公开显示在那里，任何人都能看到。需要有一个 GitHub 账号才能发出去。没有账号也没关系——点「复制留言」，粘贴到微信、短信、邮件里发给分享这个网站给你的人，一样能传到。</div>
-  <div class="how">
-    <h2>提交后会怎样？</h2>
-    <ol>
-      <li>你的留言变成一条公开记录，我们能看到。</li>
-      <li>好的建议会做进网站：新案例、新场景、把看不懂的地方改明白。</li>
-      <li>想看大家都提了什么，也可以去留言区逛逛。</li>
-    </ol>
-    <p style="margin:10px 0 0"><a href="https://github.com/HappyCcccc/ai-zen-me-yong/issues" target="_blank" rel="noopener">看看大家的留言 ↗</a></p>
-  </div>
+  <div class="ok" id="okBox"><b>收到啦，谢谢你！</b><br>好的建议会做进网站：新案例、新场景、把看不懂的地方改明白。</div>
+  <p class="alt">也可以去 <a href="https://github.com/HappyCcccc/ai-zen-me-yong/issues" target="_blank" rel="noopener">GitHub 留言区</a> 看看大家提了什么。</p>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-var REPO="HappyCcccc/ai-zen-me-yong";
-var who=document.getElementById("who"),msg=document.getElementById("msg"),contact=document.getElementById("contact"),toast=document.getElementById("toast"),toastTimer=null;
-function showToast(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show")},3200)}
-function buildText(){var L=[];if(who.value.trim())L.push("我是谁："+who.value.trim());L.push(msg.value.trim());if(contact.value.trim())L.push("联系方式："+contact.value.trim());L.push("（来自《AI 怎么用》留言页）");return L.join("\n\n")}
-function needMsg(){if(msg.value.trim())return false;showToast("先写一句想说什么，再提交");msg.focus();return true}
+var msg=document.getElementById("msg"),toast=document.getElementById("toast"),toastTimer=null,sendBtn=document.getElementById("sendBtn");
+function showToast(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show")},3600)}
+function needMsg(){if(msg.value.trim())return false;showToast("先写一句想说什么，再发送");msg.focus();return true}
 document.querySelectorAll(".ideas button").forEach(function(b){b.addEventListener("click",function(){var s=b.getAttribute("data-start");if(msg.value.indexOf(s)===-1)msg.value=s+msg.value;msg.focus();msg.setSelectionRange(msg.value.length,msg.value.length)})});
-document.getElementById("fbForm").addEventListener("submit",function(e){e.preventDefault();if(needMsg())return;var f=msg.value.trim().split("\n")[0];var title="留言："+(f.length>40?f.slice(0,40)+"…":f);var url="https://github.com/"+REPO+"/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(buildText());window.open(url,"_blank","noopener");showToast("已打开 GitHub，点绿色按钮就发出去")});
-document.getElementById("copyBtn").addEventListener("click",function(){if(needMsg())return;var text=buildText();function done(){showToast("复制好了，粘贴到微信或短信里发出去")}function fb(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){showToast("复制没成功，长按选中文字手动复制")}document.body.removeChild(ta)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}});
+document.getElementById("fbForm").addEventListener("submit",function(e){
+  e.preventDefault();if(needMsg())return;
+  sendBtn.disabled=true;sendBtn.textContent="正在发送…";
+  fetch("https://formsubmit.co/ajax/cuicui@muse.ai",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({_subject:"《AI 怎么用》新留言",留言:msg.value.trim(),来源:"AI 怎么用留言页"})
+  }).then(function(r){return r.json()}).then(function(d){
+    if(d && (d.success===true || d.success==="true")){
+      document.getElementById("okBox").style.display="block";
+      msg.value="";sendBtn.textContent="发送留言";sendBtn.disabled=false;
+      showToast("发送成功，谢谢你");
+    }else{throw new Error("not ok")}
+  }).catch(function(){
+    sendBtn.textContent="发送留言";sendBtn.disabled=false;
+    showToast("没发出去，点下面「复制留言」发给分享网站给你的人");
+  });
+});
+document.getElementById("copyBtn").addEventListener("click",function(){if(needMsg())return;var text=msg.value.trim()+"\n\n（来自《AI 怎么用》留言页）";function done(){showToast("复制好了，粘贴到微信或短信里发出去")}function fb(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){showToast("复制没成功，长按选中文字手动复制")}document.body.removeChild(ta)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}});
 </script>
 </body>
 </html>
