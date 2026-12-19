@@ -9,8 +9,8 @@
 <title>AI 怎么用：赚钱生活各种事，先让 AI 干一遍</title>
 <style>
   :root{
-    --bg:#b7d6f6; --accent:#0b5cad; --accent-dark:#073f7a; --card:#ffffff; --ink:#10283f; --muted:#33526e;
-    --teal:#0b5cad; --teal-dark:#073f7a; --mint:#cfe5fb; --mint2:#e7f2fe;
+    --bg:#f0f9ff; --accent:#0284c7; --accent-dark:#075985; --card:#ffffff; --ink:#0c2d48; --muted:#40607a;
+    --teal:#0284c7; --teal-dark:#075985; --mint:#e0f2fe; --mint2:#f0f9ff;
     --line:#8fb6dd; --mark:#ffe58a; --amber:#b7791f; --red:#b3402e;
     --radius:18px;
   }
@@ -192,6 +192,7 @@
   details.scene .body{animation:fadeSlide .45s ease}
   @keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}details.scene .body{animation:none}}
+  .hero .mascot{width:180px;height:auto;display:block;margin:0 0 6px;border-radius:24px}
 </style>
 </head>
 <body>
@@ -199,13 +200,7 @@
 
   <!-- ================= HERO ================= -->
   <header class="hero">
-    <svg class="paw" viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="38" r="15" fill="#ffffff"/>
-      <circle cx="14" cy="26" r="7" fill="#ffffff"/><circle cx="26" cy="17" r="7" fill="#ffffff"/>
-      <circle cx="39" cy="17" r="7" fill="#ffffff"/><circle cx="50" cy="26" r="7" fill="#ffffff"/>
-      <circle cx="27" cy="36" r="2.4" fill="#10283f"/><circle cx="37" cy="36" r="2.4" fill="#10283f"/>
-      <path d="M28 43q4 3.5 8 0" stroke="#10283f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    </svg>
+    <img class="mascot" src="images/mascot.webp" alt="招财猫" width="180" height="180">
     <h1>想让 AI 帮你<span class="hl">做什么</span>？</h1>
     <p class="breadth"><b>赚钱、做生意、上班、学习、做饭、带娃、看病、旅行、家里办事</b>——
       各种事情都可以先让 AI 干一遍：算账、回消息、做计划、看懂文件、陪你练一遍。</p>
