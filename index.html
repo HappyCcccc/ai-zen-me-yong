@@ -112,7 +112,7 @@
   .panel{border:0;padding:0;background:none;cursor:pointer;text-align:center;border-radius:14px}
   .panel img{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line)}
   .panel .cap{display:block;font-size:19px;font-weight:900;color:var(--teal-dark);padding:7px 2px 2px}
-  .panel .listen{display:block;font-size:13px;color:var(--muted);padding-bottom:4px}
+  .panel .listen{display:block;margin:6px auto 4px;padding:12px 18px;font-size:18px;font-weight:900;color:#fff;background:var(--teal);border-radius:999px}
   .panel:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 
   /* ---------- verify ---------- */
@@ -444,8 +444,8 @@ document.getElementById('caseGrid').innerHTML = CASES.map(function(c){
       '<h3>'+esc(c.t)+'</h3><p class="comic-intro">'+esc(c.intro)+'</p>'+
       '<div class="comic-grid">'+c.panels.map(function(p){
         return '<button type="button" class="panel" data-speak="'+esc(p[2])+'" aria-label="'+esc(p[1])+'，点一下听声音">'+
-          '<img src="'+esc(p[0])+'" alt="'+esc(p[1])+'" loading="lazy" width="640" height="1138">'+
-          '<span class="cap">'+esc(p[1])+'</span><span class="listen">🔊 点图听声音</span></button>';
+          '<img src="'+esc(p[0])+'" alt="'+esc(p[1])+'" loading="lazy" width="900" height="673">'+
+          '<span class="cap">'+esc(p[1])+'</span><span class="listen">🔊 听一听</span></button>';
       }).join('')+'</div>'+
       '<p class="comic-intro" style="margin:12px 0 0"><b>'+esc(c.outro)+'</b></p></article>';
   }
@@ -481,14 +481,20 @@ function showToast(msg){
   toastTimer = setTimeout(function(){toast.classList.remove('show');}, 2600);
 }
 /* comic panels: tap to listen */
+if('speechSynthesis' in window){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function(){ speechSynthesis.getVoices(); }; }
 document.addEventListener('click', function(e){
   var panel = e.target.closest('[data-speak]'); if(!panel) return;
   var text = panel.getAttribute('data-speak');
   if(!('speechSynthesis' in window)){ showToast('这个浏览器不能出声，看看图片和大字'); return; }
   speechSynthesis.cancel();
   var u = new SpeechSynthesisUtterance(text);
-  u.lang = 'zh-CN'; u.rate = 0.9;
+  u.lang = 'zh-CN'; u.rate = 0.85; u.volume = 1;
+  var voices = speechSynthesis.getVoices() || [];
+  var zh = voices.filter(function(v){ return /^zh/i.test(v.lang||''); })[0];
+  if(zh) u.voice = zh;
+  speechSynthesis.resume();
   speechSynthesis.speak(u);
+  showToast('正在读：' + text.split('。')[0]);
 });
 document.addEventListener('click', function(e){
   var btn = e.target.closest('[data-copy]'); if(!btn) return;
