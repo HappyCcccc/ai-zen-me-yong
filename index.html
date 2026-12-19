@@ -497,7 +497,7 @@ document.getElementById('caseGrid').innerHTML = CASES.map(function(c){
   if(c.comic){
     return '<article class="case comic-case" data-cat="'+esc(c.cat)+'"><span class="tag">'+esc(c.cat)+' · 示例案例 · 图片版</span>'+
       '<h3>'+esc(c.t)+'</h3><p class="comic-intro">'+esc(c.intro)+'</p>'+
-      '<span class="listen-hint">👇 点图片下面的按钮，就能听声音</span><div class="comic-grid">'+c.panels.map(function(p){
+      '<div class="comic-grid">'+c.panels.map(function(p){
         return '<button type="button" class="panel" data-speak="'+esc(p[2])+'" data-audio="'+esc(p[3]||'')+'" aria-label="'+esc(p[1])+'，点一下听声音">'+
           '<span class="imgwrap"><img src="'+esc(p[0])+'" alt="'+esc(p[1])+'" loading="lazy" width="900" height="673">'+
           (p[4]?'<span class="ask-overlay">「'+esc(p[4])+'」</span>':'')+'</span>'+
