@@ -192,8 +192,8 @@
   details.scene .body{animation:fadeSlide .45s ease}
   @keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}details.scene .body{animation:none}}
-  .hero .mascot{width:220px;height:auto;display:block;margin:0 auto 6px;border-radius:50%;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 72%);mask-image:radial-gradient(circle,#000 62%,transparent 72%);animation:catFloat 3.2s ease-in-out infinite}
-  @keyframes catFloat{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-10px) rotate(1.2deg)}}
+  .hero .mascot{width:220px;height:auto;display:block;margin:0 auto 6px;border-radius:50%;box-shadow:0 8px 24px rgba(2,132,199,.25);animation:catFloat 1.6s ease-in-out infinite}
+  @keyframes catFloat{0%,100%{transform:translateY(0) rotate(-3deg)}25%{transform:translateY(-8px) rotate(3deg)}50%{transform:translateY(0) rotate(-3deg)}75%{transform:translateY(-8px) rotate(3deg)}}
   @media(prefers-reduced-motion:reduce){.hero .mascot{animation:none}}
 </style>
 </head>
@@ -424,7 +424,7 @@ function promptBox(title, text){
 }
 
 /* scenes */
-document.getElementById('sceneGrid').innerHTML = SCENES.map(function(s){
+var _sg=document.getElementById('sceneGrid'); if(_sg) _sg.innerHTML = SCENES.map(function(s){
   return '<details class="scene"><summary>'+
     '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[s.icon]+'</svg></span>'+
     '<span><span class="t">'+esc(s.t)+'</span><br><span class="d">'+esc(s.d)+'</span></span>'+
@@ -437,10 +437,10 @@ document.getElementById('sceneGrid').innerHTML = SCENES.map(function(s){
 
 /* cases + filter */
 var chipsEl = document.getElementById('caseChips');
-chipsEl.innerHTML = CASE_CATS.map(function(c,i){
+if(chipsEl) chipsEl.innerHTML = CASE_CATS.map(function(c,i){
   return '<button type="button" class="chip" data-cat="'+esc(c)+'" aria-pressed="'+(i===0)+'">'+esc(c)+'</button>';
 }).join('');
-document.getElementById('caseGrid').innerHTML = CASES.map(function(c){
+var _cg=document.getElementById('caseGrid'); if(_cg) _cg.innerHTML = CASES.map(function(c){
   if(c.comic){
     return '<article class="case comic-case" data-cat="'+esc(c.cat)+'"><span class="tag">'+esc(c.cat)+' · 示例案例 · 图片版</span>'+
       '<h3>'+esc(c.t)+'</h3><p class="comic-intro">'+esc(c.intro)+'</p>'+
@@ -461,7 +461,7 @@ document.getElementById('caseGrid').innerHTML = CASES.map(function(c){
     '<dt>省了什么</dt><dd class="saved">'+esc(c.saved)+'</dd>'+
     '</dl></article>';
 }).join('');
-chipsEl.addEventListener('click', function(e){
+if(chipsEl) chipsEl.addEventListener('click', function(e){
   var btn = e.target.closest('.chip'); if(!btn) return;
   chipsEl.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed', b===btn);});
   var cat = btn.getAttribute('data-cat');
@@ -471,7 +471,7 @@ chipsEl.addEventListener('click', function(e){
 });
 
 /* verify */
-document.getElementById('verifyGrid').innerHTML = VERIFY.map(function(v,i){
+var _vg=document.getElementById('verifyGrid'); if(_vg) _vg.innerHTML = VERIFY.map(function(v,i){
   return '<div class="vcard"><h3><span class="n">'+(i+1)+'</span>'+esc(v.t)+'</h3><p>'+esc(v.p)+'</p>'+
     promptBox('复制去问它', v.prompt)+'</div>';
 }).join('');
