@@ -37,7 +37,19 @@
   .hero .rule{display:inline-block;background:var(--mint);color:var(--teal-dark);
     font-weight:700;border-radius:999px;padding:6px 16px;margin:12px 0 4px;font-size:15px}
   .hero .stats{color:var(--muted);font-size:14px;margin:10px 0 0}
-  .cta-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 6px}
+  .core-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:680px;margin:22px auto 8px;text-align:left}
+  @media(min-width:640px){.core-grid{grid-template-columns:1fr 1fr}}
+  .core{display:block;text-decoration:none;border-radius:22px;padding:20px 22px;min-height:118px;
+    border:2px solid var(--teal);background:var(--teal);color:#fff}
+  .core.second{background:var(--card);color:var(--ink)}
+  .core .num{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;
+    background:#fff;color:var(--teal-dark);font-weight:900;margin-bottom:8px}
+  .core.second .num{background:var(--mint)}
+  .core .ct{display:block;font-size:24px;font-weight:900;line-height:1.3}
+  .core .cd{display:block;margin-top:5px;font-size:15.5px;line-height:1.5;opacity:.92}
+  .core:active{transform:translateY(1px)}
+  .hero .more{font-size:14.5px;color:var(--muted);margin:12px 0 0}
+  .hero .more a{font-weight:800;text-decoration:none}
   .btn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:10px 22px;
     border-radius:999px;border:2px solid var(--teal);font-weight:700;font-size:16px;
     text-decoration:none;background:var(--card);color:var(--teal-dark)}
@@ -165,12 +177,19 @@
     <p class="breadth"><b>赚钱、做生意、上班、学习、管钱、带娃、看病、旅行、家里办事</b>——
       各种事情都可以先让 AI 干一遍：算账、写文案、做计划、看懂文件、陪你练一遍。</p>
     <p><span class="rule">你做决定 · AI 做事 · 你验结果</span></p>
-    <div class="cta-row">
-      <a class="btn primary" href="#scenes">按场景开始 ↓</a>
-      <a class="btn" href="#cases">先看别人怎么用的</a>
-      <a class="btn" href="prompts.html" target="_blank" rel="noopener">提示词库 · 50 大类 ↗</a>
+    <div class="core-grid" aria-label="两个核心入口">
+      <a class="core" href="#scenes">
+        <span class="num">1</span>
+        <span class="ct">我要办一件事</span>
+        <span class="cd">看病、做生意、管钱、带娃、找工作……点你的事，复制一句就能开始。</span>
+      </a>
+      <a class="core second" href="#cases">
+        <span class="num">2</span>
+        <span class="ct">看看别人怎么用</span>
+        <span class="cd">15 个案例，含图片版。看一圈，就知道自己的事怎么开口。</span>
+      </a>
     </div>
-    <p class="stats">50 大类 · 549 种身份 · 5603 条现成提示词 —— <mark>黄色部分</mark>换成你的情况，复制粘贴就能用</p>
+    <p class="more">下面还有 <a href="#verify">验真六招</a> · <a href="#library">提示词库（50 大类 · 549 种身份）</a> · <a href="feedback.html">留言和建议</a></p>
   </header>
 
   <nav class="tabs" aria-label="本页目录">
