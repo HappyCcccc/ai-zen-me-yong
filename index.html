@@ -503,10 +503,7 @@ document.getElementById('caseGrid').innerHTML = CASES.map(function(c){
           (p[4]?'<span class="ask-overlay">「'+esc(p[4])+'」</span>':'')+'</span>'+
           '<span class="cap">'+esc(p[1])+'</span><span class="listen">🔊 点这里听一听</span></button>';
       }).join('')+'</div>'+
-      '<h4 style="margin:16px 0 4px">怎么问 AI（她是说出来的，不用打字）</h4>'+
-      '<p class="comic-intro" style="margin:0 0 8px">下面这些话，她对着手机说就行；家人可以点按钮复制这句，帮她粘贴或照着念给她听。</p>'+
-      (c.asks||[]).map(function(a){return promptBox(a[0],a[1]);}).join('')+
-      '<p class="comic-intro" style="margin:12px 0 0"><b>'+esc(c.outro)+'</b></p></article>';
+'</article>';
   }
   return '<article class="case" data-cat="'+esc(c.cat)+'"><span class="tag">'+esc(c.cat)+' · 示例案例</span>'+
     '<h3>'+esc(c.t)+'</h3><dl>'+
