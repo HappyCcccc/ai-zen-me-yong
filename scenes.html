@@ -99,6 +99,12 @@
     box-shadow:0 3px 0 var(--accent-dark);cursor:pointer}
   .copy:active{transform:translateY(2px);box-shadow:none}
   .copy.done{background:var(--teal);color:#fff}
+  .direct{display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;min-height:60px;padding:14px 18px;border-radius:14px;
+    border:2.5px solid var(--accent-dark);background:linear-gradient(180deg,#2f8fd6,var(--accent));color:#fff;font-weight:900;font-size:19px;
+    text-decoration:none;box-shadow:0 3px 0 var(--accent-dark)}
+  .direct:active{transform:translateY(2px);box-shadow:none}
+  .prompt .copy{background:#fff;color:var(--accent-dark);box-shadow:0 3px 0 #b9d6f2}
+  .direct-help{margin:8px 2px 0;color:var(--muted);font-size:13.5px;line-height:1.5;text-align:center}
   .more-link{display:inline-flex;align-items:center;min-height:40px;font-weight:700;text-decoration:none}
   .more-link:hover{text-decoration:underline}
 
@@ -457,8 +463,10 @@ var VERIFY = [
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 /* [黄色部分] -> <mark> */
 function hl(s){return esc(s).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>');}
-function promptBox(title, text){
-  return '<div class="prompt"><p class="pt">'+esc(title)+'</p><p class="px">'+hl(text)+'</p>'+
+function promptBox(title, text, direct){
+  var directBtn = direct ? '<a class="direct" href="https://chatgpt.com/?q='+encodeURIComponent(text)+'" target="_blank" rel="noopener">🚀 直接用这句</a>'+
+    '<p class="direct-help">点开 ChatGPT 后，把<mark>黄色部分</mark>换成你的情况，再发送。</p>' : '';
+  return '<div class="prompt"><p class="pt">'+esc(title)+'</p><p class="px">'+hl(text)+'</p>'+directBtn+
     '<button type="button" class="copy" data-copy="'+esc(text)+'">📋 点这里复制这句</button></div>';
 }
 
@@ -469,7 +477,7 @@ var _sg=document.getElementById('sceneGrid'); if(_sg) _sg.innerHTML = SCENES.map
     '<span><span class="t">'+esc(s.t)+'</span><br><span class="d">'+esc(s.d)+'</span></span>'+
     '<span class="chev" aria-hidden="true">›</span></summary>'+
     '<div class="body"><p class="lead">'+esc(s.lead)+'</p>'+
-    s.prompts.map(function(p){return promptBox(p[0],p[1]);}).join('')+
+    s.prompts.map(function(p){return promptBox(p[0],p[1],true);}).join('')+
     '<a class="more-link" href="'+LIB+'" target="_blank" rel="noopener">这类事在提示词库里还有更多，初阶到高阶都有 ↗</a>'+
     '</div></details>';
 }).join('');
