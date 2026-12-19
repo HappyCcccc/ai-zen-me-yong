@@ -1000,7 +1000,7 @@ html.js #staticAll,html.js #nojsBanner{display:none}
 <div class="card genprev" id="genPrevCard">
 <div class="cardhead"><span class="num">✓</span><h2>拼好的提示词</h2></div>
 <div class="prompt" id="genPrompt"></div>
-<div class="row"><span class="hint" id="genHint"></span><div class="actions"><a class="use" id="genUse" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="使用这条拼好的提示词，复制并打开 AI 聊天窗口，粘贴发送">使用提示词</a><button type="button" class="copy" id="genCopy">复制提示词</button></div></div>
+<div class="row"><span class="hint" id="genHint"></span><div class="actions"><a class="use" id="genUse" href="https://chat.deepseek.com/" target="_blank" rel="noopener" aria-label="使用这条拼好的提示词，复制并打开 AI 聊天窗口，粘贴发送">使用提示词</a><button type="button" class="copy" id="genCopy">复制提示词</button></div></div>
 <details class="tip"><summary>小提醒</summary><p>这只是个开头，回答不合心意就接着追问、补充你的情况，多聊几轮通常更贴合。涉及医疗、法律、财务的结论，请以专业人士和官方来源为准。</p></details>
 </div>
 </div>
@@ -4791,7 +4791,7 @@ fill+='<p class="vstatus" aria-live="polite"></p></div>';
 }
 return '<div class="card"><div class="cardhead"><span class="num">'+(i+1)+'</span><h2>'+esc(x.t)+'</h2>'+(who?'<span class="who">'+esc(who)+'</span>':"")+'</div>'
 +'<div class="prompt">'+hlFilled(x.p,vals)+'</div>'+fill
-+'<div class="row"><span class="hint"></span><div class="actions"><a class="use" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="使用这条提示词，复制并打开 AI 聊天窗口，粘贴发送">'+PLAY_SVG+'使用提示词</a><button type="button" class="copy">'+COPY_SVG+'复制提示词</button></div></div>'
++'<div class="row"><span class="hint"></span><div class="actions"><a class="use" href="https://chat.deepseek.com/" target="_blank" rel="noopener" aria-label="使用这条提示词，复制并打开 AI 聊天窗口，粘贴发送">'+PLAY_SVG+'使用提示词</a><button type="button" class="copy">'+COPY_SVG+'复制提示词</button></div></div>'
 +'<details class="tip"><summary>'+BULB_SVG+'小提醒</summary><p>'+esc(x.w)+'</p><p>这只是个开头，回答不合心意就接着追问、补充你的情况，多聊几轮通常更贴合。</p></details></div>'}
 function usePrompt(t){try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(function(){})}catch(e){}}
 var recog=null,recogBtn=null,voiceSeq=0,voiceBroken=false;
@@ -4864,7 +4864,7 @@ statusEl=cardEl.querySelector(".vstatus"),inputs=cardEl.querySelectorAll(".sloti
 function refresh(){
 VALS[x.p]=vals.slice();
 promptEl.innerHTML=hlFilled(x.p,vals);
-useEl.href="https://chatgpt.com/";
+useEl.href="https://chat.deepseek.com/";
 var left=sl.filter(function(_,k){return !(vals[k]||"").trim()}).length;
 cardEl.classList.toggle("done",left===0);
 hintEl.textContent=!sl.length?"不用填，点「使用提示词」会自动复制，粘贴发送 ✓"
@@ -5058,7 +5058,7 @@ document.getElementById("genPrevCard").classList.toggle("done",n===5);
 var miss=[];if(!r.done[0])miss.push("身份");if(!r.done[1])miss.push("任务");if(!r.done[3])miss.push("处境");if(!r.done[4])miss.push("输出形式");
 document.getElementById("genHint").textContent=n===5?"填好了，点「使用提示词」会自动复制，粘贴发送 ✓":("还差："+miss.join("、")+"（不填也能先复制）");
 document.getElementById("genPrompt").innerHTML=esc(r.text).replace(/\[选你的身份\]|\[想做什么\]/g,function(m){return "<mark>"+m+"</mark>"});
-document.getElementById("genUse").href="https://chatgpt.com/";
+document.getElementById("genUse").href="https://chat.deepseek.com/";
 var sel=document.getElementById("genIdSel");
 if(GS.id.trim()){sel.hidden=false;sel.innerHTML="已选身份："+esc(GS.id.trim())+'<button type="button" id="genIdClear">清除</button>';
 document.getElementById("genIdClear").onclick=function(){GS.id="";genIdCustom.value="";renderGenIds();genRefresh()};}
